@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fin IA - Reportes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #7c3aed;
+            --accent: #06d6a0;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f1f5f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .logo i {
+            color: var(--secondary);
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .logout-btn {
+            background: none;
+            border: 1px solid var(--gray);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .logout-btn:hover {
+            background: #f8fafc;
+        }
+        
+        /* Main Container */
+        .container {
+            display: flex;
+            min-height: calc(100vh - 80px);
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 2rem 1rem;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .nav-item {
+            padding: 0.8rem 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+        
+        .nav-item.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .nav-item:hover:not(.active) {
+            background: #f1f5f9;
+        }
+        
+        /* Content */
+        .content {
+            flex: 1;
+            padding: 2rem;
+        }
+        
+        .page-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+        
+        .btn-outline {
+            background: white;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Report Grid */
+        .reports-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .report-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .report-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+        }
+        
+        .report-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .report-description {
+            color: var(--gray);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        /* Charts Container */
+        .charts-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .chart-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .chart-placeholder {
+            width: 100%;
+            height: 300px;
+            background: #f8fafc;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            font-size: 1rem;
+        }
+        
+        /* Filter Section */
+        .filter-section {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .filter-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        /* Report Actions */
+        .report-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        /* Alert */
+        .alert {
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border-left: 4px solid var(--success);
+        }
+        
+        /* Stats Cards */
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Table Styles */
+        .table-container {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-top: 2rem;
+            overflow-x: auto;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .data-table th, .data-table td {
+            padding: 0.8rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .data-table th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .data-table tr:hover {
+            background: #f8fafc;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">
+            <i class="fas fa-chart-line"></i>
+            <span>Fin IA - Reportes</span>
+        </a>
+        <div class="user-info">
+            <div class="user-avatar" id="user-avatar">A</div>
+            <span id="user-name">Administrador</span>
+            <button class="logout-btn" id="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+            </button>
+        </div>
+    </header>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="nav-item" onclick="window.location.href='admin.html'">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </div>
+            <div class="nav-item" onclick="window.location.href='usuarios.html'">
+                <i class="fas fa-users"></i>
+                <span>Gestión de Usuarios</span>
+            </div>
+            <div class="nav-item active">
+                <i class="fas fa-chart-bar"></i>
+                <span>Reportes</span>
+            </div>
+            <div class="nav-item" onclick="window.location.href='configuracion.html'">
+                <i class="fas fa-cog"></i>
+                <span>Configuración</span>
+            </div>
+        </div>
+        
+        <!-- Content -->
+        <div class="content">
+            <h1 class="page-title">Reportes y Análisis</h1>
+            
+            <!-- Alert -->
+            <div class="alert alert-success" id="success-alert">
+                <i class="fas fa-check-circle"></i> <span id="success-message">Reporte generado exitosamente</span>
+            </div>
+            
+            <!-- Quick Stats -->
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-value" id="total-reports">12</div>
+                    <div class="stat-label">Reportes Generados</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="active-users">156</div>
+                    <div class="stat-label">Usuarios Activos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="data-entries">2,847</div>
+                    <div class="stat-label">Registros Procesados</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">98%</div>
+                    <div class="stat-label">Precisión IA</div>
+                </div>
+            </div>
+            
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <h3>Filtrar Reportes</h3>
+                <div class="filter-row">
+                    <div class="form-group">
+                        <label for="report-type">Tipo de Reporte</label>
+                        <select id="report-type" class="form-control">
+                            <option value="">Todos los reportes</option>
+                            <option value="financial">Financiero</option>
+                            <option value="users">Usuarios</option>
+                            <option value="system">Sistema</option>
+                            <option value="performance">Rendimiento</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="date-from">Fecha Desde</label>
+                        <input type="date" id="date-from" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="date-to">Fecha Hasta</label>
+                        <input type="date" id="date-to" class="form-control">
+                    </div>
+                </div>
+                <div class="filter-row">
+                    <div class="form-group">
+                        <label for="user-filter">Usuario</label>
+                        <select id="user-filter" class="form-control">
+                            <option value="">Todos los usuarios</option>
+                            <option value="admin">Administradores</option>
+                            <option value="user">Usuarios regulares</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="status-filter">Estado</label>
+                        <select id="status-filter" class="form-control">
+                            <option value="">Todos los estados</option>
+                            <option value="completed">Completado</option>
+                            <option value="pending">Pendiente</option>
+                            <option value="error">Con errores</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="report-actions">
+                    <button class="btn btn-primary" id="generate-report">
+                        <i class="fas fa-chart-bar"></i> Generar Reporte
+                    </button>
+                    <button class="btn btn-outline" id="export-report">
+                        <i class="fas fa-download"></i> Exportar a Excel
+                    </button>
+                    <button class="btn btn-outline" id="print-report">
+                        <i class="fas fa-print"></i> Imprimir Reporte
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Available Reports -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Reportes Disponibles</h3>
+                </div>
+                <div class="reports-grid">
+                    <div class="report-card">
+                        <div class="report-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4 class="report-title">Reporte Financiero</h4>
+                        <p class="report-description">Análisis completo de métricas financieras, rentabilidad y proyecciones.</p>
+                        <button class="btn btn-primary" onclick="generateFinancialReport()">Generar</button>
+                    </div>
+                    
+                    <div class="report-card">
+                        <div class="report-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4 class="report-title">Actividad de Usuarios</h4>
+                        <p class="report-description">Reporte detallado de actividad, sesiones y uso de la plataforma.</p>
+                        <button class="btn btn-primary" onclick="generateUserActivityReport()">Generar</button>
+                    </div>
+                    
+                    <div class="report-card">
+                        <div class="report-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h4 class="report-title">Rendimiento del Sistema</h4>
+                        <p class="report-description">Métricas de rendimiento, tiempos de respuesta y disponibilidad.</p>
+                        <button class="btn btn-primary" onclick="generatePerformanceReport()">Generar</button>
+                    </div>
+                    
+                    <div class="report-card">
+                        <div class="report-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4 class="report-title">Auditoría de Seguridad</h4>
+                        <p class="report-description">Registro de accesos, intentos fallidos y eventos de seguridad.</p>
+                        <button class="btn btn-primary" onclick="generateSecurityReport()">Generar</button>
+                    </div>
+                    
+                    <div class="report-card">
+                        <div class="report-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4 class="report-title">Rendimiento IA</h4>
+                        <p class="report-description">Efectividad y precisión de las predicciones del sistema de IA.</p>
+                        <button class="btn btn-primary" onclick="generateAIReport()">Generar</button>
+                    </div>
+                    
+                    <div class="report-card">
+                        <div class="report-icon">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </div>
+                        <h4 class="report-title">Reporte Personalizado</h4>
+                        <p class="report-description">Crea un reporte personalizado con los parámetros que necesites.</p>
+                        <button class="btn btn-primary" onclick="openCustomReport()">Configurar</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Charts Section -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Visualizaciones</h3>
+                    <div>
+                        <select id="chart-type" class="form-control" style="width: 200px; display: inline-block;">
+                            <option value="monthly">Actividad Mensual</option>
+                            <option value="users">Distribución de Usuarios</option>
+                            <option value="performance">Rendimiento</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <h4>Actividad de Usuarios</h4>
+                        <div class="chart-placeholder" id="user-activity-chart">
+                            <i class="fas fa-chart-bar" style="font-size: 2rem; margin-right: 0.5rem;"></i>
+                            Gráfico de Actividad de Usuarios
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <h4>Distribución por Tipo</h4>
+                        <div class="chart-placeholder" id="distribution-chart">
+                            <i class="fas fa-chart-pie" style="font-size: 2rem; margin-right: 0.5rem;"></i>
+                            Gráfico de Distribución
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent Reports Table -->
+            <div class="table-container">
+                <div class="card-header">
+                    <h3 class="card-title">Reportes Recientes</h3>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Nombre del Reporte</th>
+                            <th>Tipo</th>
+                            <th>Fecha</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reports-table-body">
+                        <tr>
+                            <td>Reporte Financiero Q1 2024</td>
+                            <td>Financiero</td>
+                            <td>15/03/2024</td>
+                            <td><span style="color: var(--success);">✓ Completado</span></td>
+                            <td>
+                                <button class="btn btn-outline" style="padding: 0.3rem 0.7rem; font-size: 0.8rem;">
+                                    <i class="fas fa-eye"></i> Ver
+                                </button>
+                                <button class="btn btn-outline" style="padding: 0.3rem 0.7rem; font-size: 0.8rem;">
+                                    <i class="fas fa-download"></i> Descargar
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Análisis de Usuarios Activos</td>
+                            <td>Usuarios</td>
+                            <td>10/03/2024</td>
+                            <td><span style="color: var(--success);">✓ Completado</span></td>
+                            <td>
+                                <button class="btn btn-outline" style="padding: 0.3rem 0.7rem; font-size: 0.8rem;">
+                                    <i class="fas fa-eye"></i> Ver
+                                </button>
+                                <button class="btn btn-outline" style="padding: 0.3rem 0.7rem; font-size: 0.8rem;">
+                                    <i class="fas fa-download"></i> Descargar
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Auditoría de Seguridad</td>
+                            <td>Seguridad</td>
+                            <td>05/03/2024</td>
+                            <td><span style="color: var(--warning);">⏳ Procesando</span></td>
+                            <td>
+                                <button class="btn btn-outline" style="padding: 0.3rem 0.7rem; font-size: 0.8rem;" disabled>
+                                    <i class="fas fa-eye"></i> Ver
+                                </button>
+                                <button class="btn btn-outline" style="padding: 0.3rem 0.7rem; font-size: 0.8rem;" disabled>
+                                    <i class="fas fa-download"></i> Descargar
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Rendimiento del Sistema</td>
+                            <td>Rendimiento</td>
+                            <td>01/03/2024</td>
+                            <td><span style="color: var(--success);">✓ Completado</span></td>
+                            <td>
+                                <button class="btn btn-outline" style="padding: 0.3rem 0.7rem; font-size: 0.8rem;">
+                                    <i class="fas fa-eye"></i> Ver
+                                </button>
+                                <button class="btn btn-outline" style="padding: 0.3rem 0.7rem; font-size: 0.8rem;">
+                                    <i class="fas fa-download"></i> Descargar
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Base de datos simplificada
+        class SimpleFinIADB {
+            setUserOffline(email) {
+                const users = JSON.parse(localStorage.getItem('finIA_users') || '[]');
+                const userIndex = users.findIndex(user => user.email === email);
+                
+                if (userIndex !== -1) {
+                    users[userIndex].status = 'offline';
+                    localStorage.setItem('finIA_users', JSON.stringify(users));
+                }
+            }
+        }
+
+        const simpleDB = new SimpleFinIADB();
+
+        // Funciones de reportes
+        function generateFinancialReport() {
+            showAlert('Generando reporte financiero...', 'success');
+            // Simular generación de reporte
+            setTimeout(() => {
+                showAlert('Reporte financiero generado exitosamente', 'success');
+            }, 2000);
+        }
+
+        function generateUserActivityReport() {
+            showAlert('Generando reporte de actividad de usuarios...', 'success');
+            // Simular generación de reporte
+            setTimeout(() => {
+                showAlert('Reporte de actividad de usuarios generado exitosamente', 'success');
+            }, 2000);
+        }
+
+        function generatePerformanceReport() {
+            showAlert('Generando reporte de rendimiento del sistema...', 'success');
+            // Simular generación de reporte
+            setTimeout(() => {
+                showAlert('Reporte de rendimiento del sistema generado exitosamente', 'success');
+            }, 2000);
+        }
+
+        function generateSecurityReport() {
+            showAlert('Generando reporte de auditoría de seguridad...', 'success');
+            // Simular generación de reporte
+            setTimeout(() => {
+                showAlert('Reporte de auditoría de seguridad generado exitosamente', 'success');
+            }, 2000);
+        }
+
+        function generateAIReport() {
+            showAlert('Generando reporte de rendimiento de IA...', 'success');
+            // Simular generación de reporte
+            setTimeout(() => {
+                showAlert('Reporte de rendimiento de IA generado exitosamente', 'success');
+            }, 2000);
+        }
+
+        function openCustomReport() {
+            alert('Funcionalidad de reporte personalizado - En desarrollo');
+        }
+
+        function showAlert(message, type) {
+            const alert = document.getElementById('success-alert');
+            const messageSpan = document.getElementById('success-message');
+            
+            messageSpan.textContent = message;
+            alert.style.display = 'block';
+            
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 3000);
+        }
+
+        // Inicializar la aplicación
+        function initializeApp() {
+            // Verificar si es administrador
+            const currentUser = JSON.parse(localStorage.getItem('finIA_current_user') || '{}');
+            
+            if (currentUser.type !== 'admin') {
+                window.location.href = 'plan.html';
+                return;
+            }
+            
+            // Mostrar información del usuario
+            document.getElementById('user-name').textContent = currentUser.name;
+            document.getElementById('user-avatar').textContent = currentUser.name.charAt(0).toUpperCase();
+            
+            // Configurar event listeners
+            document.getElementById('generate-report').addEventListener('click', function() {
+                const reportType = document.getElementById('report-type').value;
+                if (!reportType) {
+                    alert('Por favor selecciona un tipo de reporte');
+                    return;
+                }
+                showAlert(`Generando reporte ${reportType}...`, 'success');
+            });
+            
+            document.getElementById('export-report').addEventListener('click', function() {
+                showAlert('Exportando reporte a Excel...', 'success');
+            });
+            
+            document.getElementById('print-report').addEventListener('click', function() {
+                window.print();
+            });
+        }
+        
+        // Cerrar sesión
+        document.getElementById('logout-btn').addEventListener('click', function() {
+            // Marcar al administrador actual como offline
+            const currentUser = JSON.parse(localStorage.getItem('finIA_current_user') || '{}');
+            if (currentUser.email) {
+                simpleDB.setUserOffline(currentUser.email);
+            }
+            
+            localStorage.removeItem('finIA_logged_in');
+            localStorage.removeItem('finIA_current_user');
+            window.location.href = 'login1.html';
+        });
+        
+        // Inicializar la aplicación cuando se carga la página
+        window.addEventListener('DOMContentLoaded', initializeApp);
+    </script>
+</body>
+</html>

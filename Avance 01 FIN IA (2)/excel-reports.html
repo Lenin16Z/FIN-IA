@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fin IA - Descargar Reporte Excel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #7c3aed;
+            --accent: #06d6a0;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f1f5f9;
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+        }
+        
+        .logo-text {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+        
+        /* Content */
+        .content {
+            padding: 2rem;
+        }
+        
+        .page-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            text-align: center;
+        }
+        
+        /* Report Options */
+        .report-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .option-card {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 1.5rem;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .option-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .option-card.selected {
+            background: rgba(37, 99, 235, 0.1);
+            border-left-color: var(--success);
+        }
+        
+        .option-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+        }
+        
+        .option-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .option-description {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Configuration Section */
+        .config-section {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .config-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        /* Preview Section */
+        .preview-section {
+            background: white;
+            border: 2px dashed #cbd5e1;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .preview-title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .preview-content {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .preview-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .preview-table th,
+        .preview-table td {
+            padding: 0.5rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .preview-table th {
+            background: #f8fafc;
+            font-weight: 600;
+        }
+        
+        /* Actions */
+        .actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #0da271;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background: white;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Alert */
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border-left: 4px solid var(--success);
+        }
+        
+        /* Loading */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 1rem;
+        }
+        
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+            
+            .content {
+                padding: 1rem;
+            }
+            
+            .form-row {
+                flex-direction: column;
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-file-excel"></i>
+                <div class="logo-text">Fin IA - Reportes Excel</div>
+            </div>
+            <div class="subtitle">Genera y descarga reportes completos en formato Excel</div>
+        </div>
+        
+        <!-- Content -->
+        <div class="content">
+            <h1 class="page-title">Generador de Reportes Excel</h1>
+            
+            <!-- Alert -->
+            <div class="alert alert-success" id="success-alert">
+                <i class="fas fa-check-circle"></i> <span id="success-message">Reporte generado exitosamente</span>
+            </div>
+            
+            <!-- Quick Stats -->
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="total-users">0</div>
+                    <div class="stat-label">Usuarios Totales</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="active-users">0</div>
+                    <div class="stat-label">Usuarios Activos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="total-reports">15</div>
+                    <div class="stat-label">Reportes Generados</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">98%</div>
+                    <div class="stat-label">Precisión IA</div>
+                </div>
+            </div>
+            
+            <!-- Report Options -->
+            <div class="report-options">
+                <div class="option-card" data-report="financial" onclick="selectReport('financial')">
+                    <div class="option-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="option-title">Reporte Financiero</div>
+                    <div class="option-description">Métricas financieras, rentabilidad, ingresos y gastos del sistema</div>
+                </div>
+                
+                <div class="option-card" data-report="users" onclick="selectReport('users')">
+                    <div class="option-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="option-title">Reporte de Usuarios</div>
+                    <div class="option-description">Actividad, registros, sesiones y estadísticas de usuarios</div>
+                </div>
+                
+                <div class="option-card" data-report="system" onclick="selectReport('system')">
+                    <div class="option-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <div class="option-title">Reporte del Sistema</div>
+                    <div class="option-description">Rendimiento, logs, errores y métricas técnicas del sistema</div>
+                </div>
+                
+                <div class="option-card" data-report="ai" onclick="selectReport('ai')">
+                    <div class="option-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="option-title">Reporte de IA</div>
+                    <div class="option-description">Rendimiento, precisión y estadísticas del sistema de inteligencia artificial</div>
+                </div>
+            </div>
+            
+            <!-- Configuration Section -->
+            <div class="config-section">
+                <h3 class="config-title">Configuración del Reporte</h3>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="report-name">Nombre del Reporte</label>
+                        <input type="text" id="report-name" class="form-control" placeholder="Ej: Reporte Financiero Marzo 2024">
+                    </div>
+                    <div class="form-group">
+                        <label for="report-format">Formato</label>
+                        <select id="report-format" class="form-control">
+                            <option value="xlsx">Excel (.xlsx)</option>
+                            <option value="csv">CSV (.csv)</option>
+                            <option value="pdf">PDF (.pdf)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date-from">Fecha Desde</label>
+                        <input type="date" id="date-from" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="date-to">Fecha Hasta</label>
+                        <input type="date" id="date-to" class="form-control">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="include-charts">Incluir Gráficos</label>
+                    <select id="include-charts" class="form-control">
+                        <option value="yes">Sí, incluir gráficos</option>
+                        <option value="no">No, solo datos</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="data-detail">Nivel de Detalle</label>
+                    <select id="data-detail" class="form-control">
+                        <option value="summary">Resumen</option>
+                        <option value="detailed">Detallado</option>
+                        <option value="complete">Completo (Todos los datos)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Preview Section -->
+            <div class="preview-section">
+                <h3 class="preview-title">Vista Previa del Reporte</h3>
+                <div class="preview-content" id="preview-content">
+                    Selecciona un tipo de reporte para ver una vista previa...
+                </div>
+                
+                <table class="preview-table" id="preview-table" style="display: none;">
+                    <thead>
+                        <tr id="preview-headers"></tr>
+                    </thead>
+                    <tbody id="preview-data"></tbody>
+                </table>
+            </div>
+            
+            <!-- Loading -->
+            <div class="loading" id="loading">
+                <div class="loading-spinner"></div>
+                <div>Generando reporte, por favor espera...</div>
+            </div>
+            
+            <!-- Actions -->
+            <div class="actions">
+                <button class="btn btn-primary" onclick="generateReport()">
+                    <i class="fas fa-file-excel"></i> Generar Reporte
+                </button>
+                <button class="btn btn-success" id="download-btn" onclick="downloadReport()" disabled>
+                    <i class="fas fa-download"></i> Descargar Excel
+                </button>
+                <button class="btn btn-outline" onclick="clearForm()">
+                    <i class="fas fa-redo"></i> Limpiar
+                </button>
+                <button class="btn btn-outline" onclick="window.location.href='reports.html'">
+                    <i class="fas fa-arrow-left"></i> Volver a Reportes
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let selectedReportType = '';
+        let generatedWorkbook = null;
+        
+        // Base de datos de ejemplo
+        const sampleData = {
+            financial: {
+                headers: ['Mes', 'Ingresos', 'Gastos', 'Beneficio', 'Rentabilidad'],
+                data: [
+                    ['Enero 2024', '$85,000', '$45,000', '$40,000', '82%'],
+                    ['Febrero 2024', '$92,000', '$48,000', '$44,000', '85%'],
+                    ['Marzo 2024', '$78,000', '$42,000', '$36,000', '79%'],
+                    ['Abril 2024', '$95,000', '$50,000', '$45,000', '83%']
+                ],
+                description: 'Reporte financiero con métricas de ingresos, gastos y rentabilidad mensual.'
+            },
+            users: {
+                headers: ['Usuario', 'Email', 'Tipo', 'Última Actividad', 'Estado'],
+                data: [
+                    ['Isabel', 'isabel@finia.com', 'Admin', '2024-03-15 14:30', 'Activo'],
+                    ['Carlos', 'carlos@finia.com', 'Usuario', '2024-03-15 12:15', 'Activo'],
+                    ['Astrid', 'astrid@finia.com', 'Usuario', '2024-03-14 18:45', 'Inactivo'],
+                    ['Jorge', 'jorge@finia.com', 'Usuario', '2024-03-15 09:20', 'Activo']
+                ],
+                description: 'Reporte de usuarios con información de actividad y estado.'
+            },
+            system: {
+                headers: ['Componente', 'Estado', 'Tiempo Activo', 'Rendimiento', 'Errores'],
+                data: [
+                    ['Servidor Web', 'Operativo', '45 días', '98%', '2'],
+                    ['Base de Datos', 'Operativo', '45 días', '99%', '0'],
+                    ['Sistema de IA', 'Operativo', '45 días', '97%', '5'],
+                    ['API Externa', 'Operativo', '45 días', '96%', '3']
+                ],
+                description: 'Reporte del sistema con métricas de rendimiento y estado.'
+            },
+            ai: {
+                headers: ['Modelo', 'Precisión', 'Tiempo Respuesta', 'Consultas', 'Éxito'],
+                data: [
+                    ['Predicción Financiera', '94%', '0.8s', '1,245', '98%'],
+                    ['Análisis de Riesgo', '89%', '1.2s', '856', '95%'],
+                    ['Recomendaciones', '92%', '0.5s', '2,134', '97%'],
+                    ['Detección Patrones', '96%', '1.5s', '567', '99%']
+                ],
+                description: 'Reporte de rendimiento del sistema de inteligencia artificial.'
+            }
+        };
+        
+        // Inicializar la aplicación
+        function initializeApp() {
+            // Cargar estadísticas
+            loadStatistics();
+            
+            // Establecer fechas por defecto
+            const today = new Date();
+            const lastMonth = new Date(today.getFullYear(), today.getMonth() - 1, 1);
+            
+            document.getElementById('date-from').value = lastMonth.toISOString().split('T')[0];
+            document.getElementById('date-to').value = today.toISOString().split('T')[0];
+            
+            // Generar nombre por defecto
+            document.getElementById('report-name').value = `Reporte_FinIA_${today.toISOString().split('T')[0]}`;
+        }
+        
+        // Cargar estadísticas
+        function loadStatistics() {
+            try {
+                const users = JSON.parse(localStorage.getItem('finIA_users') || '[]');
+                const totalUsers = users.length;
+                const activeUsers = users.filter(user => user.status === 'online').length;
+                
+                document.getElementById('total-users').textContent = totalUsers;
+                document.getElementById('active-users').textContent = activeUsers;
+            } catch (error) {
+                console.log('Error cargando estadísticas:', error);
+            }
+        }
+        
+        // Seleccionar tipo de reporte
+        function selectReport(type) {
+            selectedReportType = type;
+            
+            // Remover selección anterior
+            document.querySelectorAll('.option-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Agregar selección actual
+            document.querySelector(`[data-report="${type}"]`).classList.add('selected');
+            
+            // Mostrar vista previa
+            showPreview(type);
+            
+            // Habilitar botón de descarga
+            document.getElementById('download-btn').disabled = false;
+        }
+        
+        // Mostrar vista previa
+        function showPreview(type) {
+            const data = sampleData[type];
+            const previewContent = document.getElementById('preview-content');
+            const previewTable = document.getElementById('preview-table');
+            const previewHeaders = document.getElementById('preview-headers');
+            const previewData = document.getElementById('preview-data');
+            
+            if (data) {
+                previewContent.innerHTML = `<strong>${data.description}</strong><br>Mostrando ${data.data.length} registros de ejemplo.`;
+                
+                // Limpiar tabla anterior
+                previewHeaders.innerHTML = '';
+                previewData.innerHTML = '';
+                
+                // Agregar headers
+                data.headers.forEach(header => {
+                    const th = document.createElement('th');
+                    th.textContent = header;
+                    previewHeaders.appendChild(th);
+                });
+                
+                // Agregar datos
+                data.data.forEach(row => {
+                    const tr = document.createElement('tr');
+                    row.forEach(cell => {
+                        const td = document.createElement('td');
+                        td.textContent = cell;
+                        tr.appendChild(td);
+                    });
+                    previewData.appendChild(tr);
+                });
+                
+                // Mostrar tabla
+                previewTable.style.display = 'table';
+            }
+        }
+        
+        // Generar reporte
+        function generateReport() {
+            if (!selectedReportType) {
+                alert('Por favor selecciona un tipo de reporte primero.');
+                return;
+            }
+            
+            const reportName = document.getElementById('report-name').value;
+            if (!reportName) {
+                alert('Por favor ingresa un nombre para el reporte.');
+                return;
+            }
+            
+            // Mostrar loading
+            document.getElementById('loading').style.display = 'block';
+            
+            // Simular generación de reporte
+            setTimeout(() => {
+                const data = sampleData[selectedReportType];
+                generatedWorkbook = generateExcelWorkbook(data, reportName);
+                
+                // Ocultar loading
+                document.getElementById('loading').style.display = 'none';
+                
+                // Mostrar alerta de éxito
+                showAlert('Reporte generado exitosamente. Ya puedes descargarlo.', 'success');
+                
+            }, 2000);
+        }
+        
+        // Generar libro de Excel
+        function generateExcelWorkbook(data, reportName) {
+            const wb = XLSX.utils.book_new();
+            
+            // Hoja principal
+            const wsData = [data.headers, ...data.data];
+            const ws = XLSX.utils.aoa_to_sheet(wsData);
+            XLSX.utils.book_append_sheet(wb, ws, 'Datos');
+            
+            // Hoja de resumen
+            const summaryData = [
+                ['Resumen del Reporte'],
+                ['Tipo de Reporte', selectedReportType.toUpperCase()],
+                ['Fecha de Generación', new Date().toLocaleString()],
+                ['Total de Registros', data.data.length],
+                ['Rango de Fechas', `${document.getElementById('date-from').value} a ${document.getElementById('date-to').value}`]
+            ];
+            const wsSummary = XLSX.utils.aoa_to_sheet(summaryData);
+            XLSX.utils.book_append_sheet(wb, wsSummary, 'Resumen');
+            
+            return wb;
+        }
+        
+        // Descargar reporte
+        function downloadReport() {
+            if (!generatedWorkbook) {
+                alert('Primero debes generar un reporte.');
+                return;
+            }
+            
+            const reportName = document.getElementById('report-name').value || 'reporte_finia';
+            const format = document.getElementById('report-format').value;
+            
+            let fileName = `${reportName}.${format}`;
+            let mimeType = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+            
+            if (format === 'csv') {
+                // Convertir a CSV
+                const firstSheet = generatedWorkbook.Sheets[generatedWorkbook.SheetNames[0]];
+                const csv = XLSX.utils.sheet_to_csv(firstSheet);
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                downloadBlob(blob, fileName);
+            } else {
+                // Descargar como Excel
+                XLSX.writeFile(generatedWorkbook, fileName);
+            }
+            
+            showAlert('Reporte descargado exitosamente', 'success');
+        }
+        
+        // Función auxiliar para descargar blob
+        function downloadBlob(blob, fileName) {
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', fileName);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+        
+        // Limpiar formulario
+        function clearForm() {
+            selectedReportType = '';
+            generatedWorkbook = null;
+            
+            document.querySelectorAll('.option-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            document.getElementById('preview-content').innerHTML = 'Selecciona un tipo de reporte para ver una vista previa...';
+            document.getElementById('preview-table').style.display = 'none';
+            document.getElementById('download-btn').disabled = true;
+            
+            // Resetear formulario
+            document.getElementById('report-name').value = `Reporte_FinIA_${new Date().toISOString().split('T')[0]}`;
+            document.getElementById('date-from').value = '';
+            document.getElementById('date-to').value = '';
+            
+            showAlert('Formulario limpiado', 'success');
+        }
+        
+        // Mostrar alerta
+        function showAlert(message, type) {
+            const alert = document.getElementById('success-alert');
+            const messageSpan = document.getElementById('success-message');
+            
+            messageSpan.textContent = message;
+            alert.style.display = 'block';
+            
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 5000);
+        }
+        
+        // Inicializar cuando se carga la página
+        window.addEventListener('DOMContentLoaded', initializeApp);
+    </script>
+</body>
+</html>

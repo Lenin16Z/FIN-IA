@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fin IA - Dashboard de Resultados</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ESTILOS COMPLETOS PARA EL DASHBOARD */
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --accent: #4cc9f0;
+            --success: #4ade80;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Nunito', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 10px;
+            border-radius: 12px;
+            color: white;
+        }
+
+        .tagline {
+            color: var(--gray);
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .dashboard-header h1 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .business-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .summary-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .total-revenue { background: linear-gradient(135deg, #4ade80, #22c55e); }
+        .operating-expenses { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .net-profit { background: linear-gradient(135deg, #ef4444, #dc2626); }
+
+        .summary-content h3 {
+            color: var(--gray);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .summary-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .summary-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .roi-metric {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin: 0.5rem 0;
+        }
+
+        .metric-label {
+            color: var(--gray);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .metric-highlight {
+            font-size: 0.9rem;
+            padding: 8px 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .positive {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+
+        .warning {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        .negative {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-column {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h2 {
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.4rem;
+        }
+
+        .chart-container {
+            height: 300px;
+            position: relative;
+        }
+
+        .data-source {
+            font-size: 0.8rem;
+            color: var(--gray);
+            text-align: center;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 1.5rem;
+            background: #f8fafc;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .detail-label {
+            color: var(--gray);
+            font-weight: 600;
+        }
+
+        .detail-value {
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .ai-recommendations {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.4rem;
+        }
+
+        .viability-section {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .viability-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .viability-high {
+            background: #dcfce7;
+            color: #166534;
+            border: 2px solid #bbf7d0;
+        }
+
+        .viability-medium {
+            background: #fef3c7;
+            color: #92400e;
+            border: 2px solid #fde68a;
+        }
+
+        .viability-low {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 2px solid #fecaca;
+        }
+
+        .viability-reason {
+            color: var(--gray);
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        .recommendations-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .recommendation-item {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+            transition: transform 0.2s ease;
+        }
+
+        .recommendation-item:hover {
+            transform: translateX(5px);
+        }
+
+        .recommendation-item.success {
+            border-left-color: #10b981;
+            background: #f0fdf4;
+        }
+
+        .recommendation-item.warning {
+            border-left-color: #f59e0b;
+            background: #fffbeb;
+        }
+
+        .recommendation-item.danger {
+            border-left-color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .recommendation-title {
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .recommendation-content {
+            color: var(--gray);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: var(--gray);
+        }
+
+        .loading i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .insights-section {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .insight-item {
+            background: #eff6ff;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            border-left: 3px solid #3b82f6;
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .debug-panel {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            font-family: monospace;
+            font-size: 0.8rem;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .summary-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="spinner"></div>
+        <p style="margin-top: 20px; font-size: 1.1rem; color: #4361ee;">Procesando datos financieros...</p>
+    </div>
+
+    <header>
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon"><i class="fas fa-chart-line"></i></span> 
+                <div>
+                    <div>FinanzaIA</div>
+                    <p class="tagline">Dashboard de análisis financiero</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Panel de debug -->
+        <div id="debugPanel" class="debug-panel">
+            <h3>Debug - Datos Recibidos:</h3>
+            <pre id="debugData"></pre>
+        </div>
+
+        <div class="dashboard-header">
+            <h1>Resumen Ejecutivo <span id="businessTypeBadge" class="business-badge">General</span></h1>
+            <button id="backButton" class="btn-secondary">
+                <i class="fas fa-arrow-left"></i> Volver al Formulario
+            </button>
+        </div>
+
+        <!-- MÉTRICAS PRINCIPALES -->
+        <div class="summary-cards">
+            <div class="summary-card">
+                <div class="summary-icon total-revenue">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <div class="summary-content">
+                    <h3>Ingresos Totales</h3>
+                    <div class="summary-value" id="totalRevenue">S/0</div>
+                    <div class="summary-label">Ventas mensuales proyectadas</div>
+                    <div id="revenueMetrics" class="metric-highlight positive">Cargando...</div>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon operating-expenses">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                </div>
+                <div class="summary-content">
+                    <h3>Gastos Operativos</h3>
+                    <div class="summary-value" id="operatingExpenses">S/0</div>
+                    <div class="summary-label">Gastos fijos + variables</div>
+                    <div id="expenseMetrics" class="metric-highlight warning">Cargando...</div>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon net-profit">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="summary-content">
+                    <h3>Beneficio Neto</h3>
+                    <div class="summary-value" id="netProfit">S/0</div>
+                    <div class="summary-label">Después de gastos</div>
+                    <div id="profitMetrics" class="metric-highlight negative">Cargando...</div>
+                </div>
+            </div>
+
+            <!-- Tarjeta para ROI -->
+            <div class="summary-card">
+                <div class="summary-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="summary-content">
+                    <h3>ROI Estimado</h3>
+                    <div class="roi-metric" id="roiMonths">0</div>
+                    <div class="metric-label">Meses para recuperar inversión</div>
+                    <div id="roiMetrics" class="metric-highlight positive">Cargando...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- COMPONENTE IA -->
+        <div class="ai-recommendations">
+            <h2 class="section-title"><i class="fas fa-robot"></i> Análisis IA en Tiempo Real</h2>
+            <div class="viability-section">
+                <div id="viabilityBadge" class="viability-badge viability-medium">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analizando viabilidad...</span>
+                </div>
+                <p id="viabilityReason" class="viability-reason">Calculando análisis de tu plan de negocio...</p>
+            </div>
+            <div class="recommendations-list" id="aiRecommendations">
+                <div class="loading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Conectando con IA para recomendaciones personalizadas...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- GRÁFICOS -->
+        <div class="dashboard-grid">
+            <div class="dashboard-column">
+                <div class="card">
+                    <h2><i class="fas fa-chart-pie"></i> Proyección de Pérdidas y Ganancias</h2>
+                    <div class="chart-container">
+                        <canvas id="profitLossChart"></canvas>
+                    </div>
+                    <div class="data-source">Basado en tus proyecciones de ventas y costos</div>
+                </div>
+
+                <div class="card">
+                    <h2><i class="fas fa-chart-pie"></i> Distribución de Gastos</h2>
+                    <div class="chart-container">
+                        <canvas id="expensesChart"></canvas>
+                    </div>
+                    <div class="data-source">Composición de gastos fijos vs variables</div>
+                </div>
+            </div>
+
+            <div class="dashboard-column">
+                <div class="card">
+                    <h2><i class="fas fa-balance-scale"></i> Análisis de Punto de Equilibrio</h2>
+                    <div class="chart-container">
+                        <canvas id="breakEvenChart"></canvas>
+                    </div>
+                    <div class="data-source">Calculado con tus costos fijos y margen de contribución</div>
+                </div>
+
+                <div class="card">
+                    <h2><i class="fas fa-money-bill-trend-up"></i> Proyección de Flujo de Caja</h2>
+                    <div class="chart-container">
+                        <canvas id="cashFlowChart"></canvas>
+                    </div>
+                    <div class="data-source">Proyección a 6 meses con crecimiento estimado</div>
+                </div>
+
+                <div class="card">
+                    <h2><i class="fas fa-chart-line"></i> Proyección de ROI</h2>
+                    <div class="chart-container">
+                        <canvas id="roiChart"></canvas>
+                    </div>
+                    <div class="data-source">Recuperación de inversión mensual</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DETALLES -->
+        <div class="card">
+            <h2><i class="fas fa-info-circle"></i> Detalles del Análisis Financiero</h2>
+            <div class="details-grid">
+                <div class="detail-item">
+                    <span class="detail-label">Capital Inicial:</span>
+                    <span class="detail-value" id="detailCapital">S/0</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Gastos Fijos Mensuales:</span>
+                    <span class="detail-value" id="detailFixedExpenses">S/0</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Ventas Esperadas Mensuales:</span>
+                    <span class="detail-value" id="detailExpectedSales">S/0</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Gastos Variables por Venta:</span>
+                    <span class="detail-value" id="detailVariableCosts">S/0</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Margen de Contribución:</span>
+                    <span class="detail-value" id="detailMargin">S/0</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Punto de Equilibrio:</span>
+                    <span class="detail-value" id="detailBreakEven">S/0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button id="downloadPdf" class="btn-primary">
+                <i class="fas fa-file-pdf"></i> Descargar Reporte Usuario
+            </button>
+            <button id="savePlan" class="btn-secondary">
+                <i class="fas fa-save"></i> Guardar Plan
+            </button>
+            <button id="newAnalysis" class="btn-secondary">
+                <i class="fas fa-plus"></i> Nuevo Análisis
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <script>
+        // =============================================
+        // BASE DE DATOS SIMPLIFICADA - CORREGIDA
+        // =============================================
+
+        class SimpleFinIADB {
+            constructor() {
+                this.initializeDatabase();
+            }
+
+            initializeDatabase() {
+                if (!localStorage.getItem('finIA_users')) {
+                    const defaultUsers = [
+                        { 
+                            id: 1, 
+                            email: "isabel@finia.com", 
+                            password: "Isabel2025!", 
+                            name: "Isabel", 
+                            type: "admin",
+                            registrationDate: new Date().toISOString(),
+                            lastLogin: null,
+                            status: "offline"
+                        },
+                        { 
+                            id: 2,
+                            email: "ayme@finia.com", 
+                            password: "Ayme2025!", 
+                            name: "Ayme", 
+                            type: "admin",
+                            registrationDate: new Date().toISOString(),
+                            lastLogin: null,
+                            status: "offline"
+                        },
+                        { 
+                            id: 3,
+                            email: "carlos@finia.com", 
+                            password: "Carlos2025", 
+                            name: "Carlos", 
+                            type: "user",
+                            registrationDate: new Date().toISOString(),
+                            lastLogin: null,
+                            status: "offline"
+                        },
+                        { 
+                            id: 4,
+                            email: "astrid@finia.com", 
+                            password: "Astrid2025", 
+                            name: "Astrid", 
+                            type: "user",
+                            registrationDate: new Date().toISOString(),
+                            lastLogin: null,
+                            status: "offline"
+                        },
+                        { 
+                            id: 5,
+                            email: "ayelen@finia.com", 
+                            password: "Ayelen2025", 
+                            name: "Ayelen", 
+                            type: "user",
+                            registrationDate: new Date().toISOString(),
+                            lastLogin: null,
+                            status: "offline"
+                        },
+                        { 
+                            id: 6,
+                            email: "jorge@finia.com", 
+                            password: "Jorge2025", 
+                            name: "Jorge", 
+                            type: "user",
+                            registrationDate: new Date().toISOString(),
+                            lastLogin: null,
+                            status: "offline"
+                        }
+                    ];
+                    localStorage.setItem('finIA_users', JSON.stringify(defaultUsers));
+                }
+            }
+
+            updateUserActivity(email) {
+                const users = JSON.parse(localStorage.getItem('finIA_users') || '[]');
+                const userIndex = users.findIndex(user => user.email === email);
+                
+                if (userIndex !== -1) {
+                    users[userIndex].lastLogin = new Date().toISOString();
+                    users[userIndex].status = 'online';
+                    localStorage.setItem('finIA_users', JSON.stringify(users));
+                }
+            }
+
+            setUserOffline(email) {
+                const users = JSON.parse(localStorage.getItem('finIA_users') || '[]');
+                const userIndex = users.findIndex(user => user.email === email);
+                
+                if (userIndex !== -1) {
+                    users[userIndex].status = 'offline';
+                    localStorage.setItem('finIA_users', JSON.stringify(users));
+                }
+            }
+
+            getCurrentUser() {
+                return JSON.parse(localStorage.getItem('finIA_current_user') || '{}');
+            }
+
+            isLoggedIn() {
+                return localStorage.getItem('finIA_logged_in') === 'true';
+            }
+        }
+
+        // Crear instancia global
+        const finIADB = new SimpleFinIADB();
+
+        // ===== CONTROLADOR PRINCIPAL =====
+        class DashboardController {
+            constructor() {
+                this.charts = {};
+                this.financialData = null;
+                this.currentCalculations = null;
+                this.initEventListeners();
+                this.loadFinancialData();
+            }
+            
+            initEventListeners() {
+                document.getElementById('backButton').addEventListener('click', () => {
+                    window.location.href = 'plan.html';
+                });
+                
+                document.getElementById('savePlan').addEventListener('click', () => {
+                    this.savePlan();
+                });
+                
+                document.getElementById('newAnalysis').addEventListener('click', () => {
+                    this.newAnalysis();
+                });
+
+                document.getElementById('downloadPdf').addEventListener('click', () => {
+                    this.downloadPDF();
+                });
+            }
+            
+            loadFinancialData() {
+                const savedData = localStorage.getItem('businessPlanData');
+                
+                if (savedData) {
+                    try {
+                        this.financialData = JSON.parse(savedData);
+                        console.log('Datos cargados:', this.financialData);
+                        this.processFinancialData();
+                    } catch (e) {
+                        console.error('Error:', e);
+                        this.showError('Error al cargar los datos guardados');
+                    }
+                } else {
+                    this.showError('No se encontraron datos. Completa el formulario primero.');
+                }
+            }
+            
+            processFinancialData() {
+                if (!this.financialData) return;
+                
+                // PARÁMETROS DIRECTOS DEL FORMULARIO - SIN NÚMEROS PREDETERMINADOS
+                const ventas = parseFloat(this.financialData.expectedSales) || 0;
+                const fijos = parseFloat(this.financialData.fixedExpenses) || 0;
+                const variables = parseFloat(this.financialData.variableCosts) || 0; // CORRECCIÓN: Usar el valor directo
+                const capital = parseFloat(this.financialData.initialCapital) || 0;
+
+                // CÁLCULOS DIRECTOS - USANDO SOLO LOS NÚMEROS INGRESADOS
+                const operativos = fijos + variables; // CORRECCIÓN: variables ya es el total
+                const beneficio = ventas - operativos;
+                
+                // CÁLCULO DE ROI - Siempre mostrar número real
+                let roiMeses;
+                if (beneficio <= 0) {
+                    // Si no hay beneficio, mostrar tiempo estimado para alcanzar ROI
+                    roiMeses = Math.ceil(Math.abs(capital / (beneficio || 1))) || 60;
+                } else {
+                    roiMeses = Math.ceil(capital / beneficio);
+                }
+                
+                // Limitar a un rango realista
+                roiMeses = Math.max(1, Math.min(roiMeses, 60));
+
+                // Cálculos adicionales para detalles
+                const margenContribucion = ventas - variables;
+                const margenContribucionRatio = ventas > 0 ? (ventas - variables) / ventas : 0;
+                const puntoEquilibrio = margenContribucionRatio > 0 ? fijos / margenContribucionRatio : 0;
+
+                // Guardar cálculos actuales para usar en gráficos
+                this.currentCalculations = {
+                    ventas,
+                    fijos,
+                    variables, // CORRECCIÓN: Usar el valor directo como total
+                    capital,
+                    operativos,
+                    beneficio,
+                    roiMeses,
+                    margenContribucion,
+                    puntoEquilibrio
+                };
+
+                console.log('Cálculos financieros (DIRECTOS):', this.currentCalculations);
+                
+                this.updateDashboard();
+                this.updateDetails();
+                this.generateCharts();
+                this.generateAIRecommendations();
+            }
+            
+            updateDashboard() {
+                if (!this.currentCalculations) return;
+                
+                const { ventas, operativos, beneficio, roiMeses } = this.currentCalculations;
+                
+                // Actualizar valores principales
+                document.getElementById('totalRevenue').textContent = `S/${Math.round(ventas).toLocaleString()}`;
+                document.getElementById('operatingExpenses').textContent = `S/${Math.round(operativos).toLocaleString()}`;
+                document.getElementById('netProfit').textContent = `S/${Math.round(beneficio).toLocaleString()}`;
+                document.getElementById('roiMonths').textContent = `${roiMeses}`;
+                
+                // Actualizar métricas
+                this.updateMetrics();
+                this.updateBusinessTypeBadge();
+            }
+            
+            updateMetrics() {
+                if (!this.currentCalculations) return;
+                
+                const { ventas, operativos, beneficio } = this.currentCalculations;
+                
+                const profitMargin = ventas > 0 ? (beneficio / ventas) * 100 : 0;
+                document.getElementById('revenueMetrics').textContent = `Margen: ${profitMargin.toFixed(1)}%`;
+                document.getElementById('revenueMetrics').className = `metric-highlight ${profitMargin >= 20 ? 'positive' : profitMargin >= 10 ? 'warning' : 'negative'}`;
+                
+                const expenseRatio = ventas > 0 ? (operativos / ventas) * 100 : 0;
+                document.getElementById('expenseMetrics').textContent = `Relación: ${expenseRatio.toFixed(1)}%`;
+                document.getElementById('expenseMetrics').className = `metric-highlight ${expenseRatio <= 60 ? 'positive' : expenseRatio <= 80 ? 'warning' : 'negative'}`;
+                
+                const roi = this.currentCalculations.capital > 0 ? (beneficio / this.currentCalculations.capital) * 100 : 0;
+                document.getElementById('profitMetrics').textContent = `ROI: ${roi.toFixed(1)}%`;
+                document.getElementById('profitMetrics').className = `metric-highlight ${roi >= 15 ? 'positive' : roi >= 5 ? 'warning' : 'negative'}`;
+                
+                document.getElementById('roiMetrics').textContent = `Recuperación en ${this.currentCalculations.roiMeses} meses`;
+                document.getElementById('roiMetrics').className = `metric-highlight ${this.currentCalculations.roiMeses <= 12 ? 'positive' : this.currentCalculations.roiMeses <= 24 ? 'warning' : 'negative'}`;
+            }
+            
+            updateDetails() {
+                if (!this.currentCalculations) return;
+                
+                const { capital, fijos, ventas, variables, margenContribucion, puntoEquilibrio } = this.currentCalculations;
+                
+                document.getElementById('detailCapital').textContent = `S/${Math.round(capital).toLocaleString()}`;
+                document.getElementById('detailFixedExpenses').textContent = `S/${Math.round(fijos).toLocaleString()}`;
+                document.getElementById('detailExpectedSales').textContent = `S/${Math.round(ventas).toLocaleString()}`;
+                document.getElementById('detailVariableCosts').textContent = `S/${Math.round(variables)}`;
+                document.getElementById('detailMargin').textContent = `S/${Math.round(margenContribucion).toLocaleString()}`;
+                document.getElementById('detailBreakEven').textContent = `S/${Math.round(puntoEquilibrio).toLocaleString()}`;
+            }
+            
+            updateBusinessTypeBadge() {
+                const businessTypeNames = {
+                    'cafeteria': 'Cafetería',
+                    'tienda_online': 'Tienda Online',
+                    'minimarket': 'Minimarket', 
+                    'consultoria': 'Consultoría',
+                    'restaurante': 'Restaurante',
+                    'tech': 'Tecnología'
+                };
+                
+                const badge = document.getElementById('businessTypeBadge');
+                const businessType = this.financialData.businessType || 'general';
+                badge.textContent = businessTypeNames[businessType] || businessType;
+            }
+            
+            generateCharts() {
+                if (!this.currentCalculations) return;
+                
+                this.destroyCharts();
+                
+                const { ventas, operativos, beneficio, fijos, variables, capital, roiMeses } = this.currentCalculations;
+                
+                this.createProfitLossChart(ventas, operativos, beneficio);
+                this.createExpensesChart(fijos, variables);
+                this.createBreakEvenChart(fijos, variables, ventas);
+                this.createCashFlowChart(capital, ventas, operativos);
+                this.createROIChart(capital, beneficio, roiMeses);
+            }
+            
+            createProfitLossChart(revenue, expenses, profit) {
+                const ctx = document.getElementById('profitLossChart').getContext('2d');
+                
+                this.charts.profitLoss = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Ingresos', 'Gastos', 'Beneficio'],
+                        datasets: [{
+                            data: [revenue, expenses, Math.max(profit, 0)],
+                            backgroundColor: [
+                                'rgba(76, 201, 240, 0.8)',
+                                'rgba(247, 37, 133, 0.8)',
+                                profit >= 0 ? 'rgba(57, 204, 155, 0.8)' : 'rgba(255, 99, 132, 0.8)'
+                            ],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom' }
+                        }
+                    }
+                });
+            }
+            
+            createExpensesChart(fixedExpenses, variableExpenses) {
+                const ctx = document.getElementById('expensesChart').getContext('2d');
+                
+                this.charts.expenses = new Chart(ctx, {
+                    type: 'pie',
+                    data: {
+                        labels: ['Gastos Fijos', 'Gastos Variables'],
+                        datasets: [{
+                            data: [fixedExpenses, variableExpenses],
+                            backgroundColor: ['#3b82f6', '#8b5cf6'],
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom' }
+                        }
+                    }
+                });
+            }
+            
+            createBreakEvenChart(fixedCosts, variableCosts, revenue) {
+                const ctx = document.getElementById('breakEvenChart').getContext('2d');
+                
+                const contributionMarginRatio = revenue > 0 ? (revenue - variableCosts) / revenue : 0;
+                const breakEvenPoint = contributionMarginRatio > 0 ? fixedCosts / contributionMarginRatio : 0;
+                
+                const unitsRange = [0, breakEvenPoint, breakEvenPoint * 2];
+                const revenueData = unitsRange.map(units => units);
+                const totalCostData = unitsRange.map(units => fixedCosts + (units * variableCosts));
+                
+                this.charts.breakEven = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: unitsRange.map(u => Math.round(u)),
+                        datasets: [
+                            {
+                                label: 'Ingresos',
+                                data: revenueData,
+                                borderColor: 'rgba(76, 201, 240, 1)',
+                                backgroundColor: 'rgba(76, 201, 240, 0.1)',
+                                fill: false,
+                                tension: 0.1
+                            },
+                            {
+                                label: 'Costos Totales',
+                                data: totalCostData,
+                                borderColor: 'rgba(247, 37, 133, 1)',
+                                backgroundColor: 'rgba(247, 37, 133, 0.1)',
+                                fill: false,
+                                tension: 0.1
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: { beginAtZero: true, title: { display: true, text: 'Monto (S/)' } },
+                            x: { title: { display: true, text: 'Unidades Vendidas' } }
+                        }
+                    }
+                });
+            }
+            
+            createCashFlowChart(initialCapital, monthlyRevenue, monthlyExpenses, months = 6) {
+                const ctx = document.getElementById('cashFlowChart').getContext('2d');
+                
+                const labels = ['Mes 1', 'Mes 2', 'Mes 3', 'Mes 4', 'Mes 5', 'Mes 6'];
+                const cashFlowData = [initialCapital];
+                let cumulativeCash = initialCapital;
+                
+                for (let i = 0; i < months; i++) {
+                    cumulativeCash += (monthlyRevenue - monthlyExpenses);
+                    cashFlowData.push(cumulativeCash);
+                }
+                
+                this.charts.cashFlow = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Inicio', ...labels],
+                        datasets: [{
+                            label: 'Flujo de Caja Acumulado',
+                            data: cashFlowData,
+                            borderColor: 'rgba(57, 204, 155, 1)',
+                            backgroundColor: 'rgba(57, 204, 155, 0.1)',
+                            fill: true,
+                            tension: 0.3
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: { 
+                                beginAtZero: false,
+                                title: { display: true, text: 'Saldo Acumulado (S/)' }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            createROIChart(capital, monthlyProfit, roiMonths) {
+                const ctx = document.getElementById('roiChart').getContext('2d');
+                
+                const mesesProyeccion = Math.min(12, Math.max(6, roiMonths));
+                const datosROI = [];
+                const labelsROI = ['Inicio'];
+                
+                for (let i = 1; i <= mesesProyeccion; i++) {
+                    datosROI.push(monthlyProfit * i - capital);
+                    labelsROI.push(`Mes ${i}`);
+                }
+                
+                this.charts.roi = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: labelsROI,
+                        datasets: [{
+                            label: 'Balance Acumulado',
+                            data: datosROI,
+                            borderColor: monthlyProfit >= 0 ? '#10b981' : '#ef4444',
+                            backgroundColor: monthlyProfit >= 0 ? 'rgba(16, 185, 129, 0.1)' : 'rgba(239, 68, 68, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                title: { display: true, text: 'Balance (S/)' },
+                                ticks: {
+                                    callback: function(value) {
+                                        return 'S/' + value.toLocaleString();
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            generateAIRecommendations() {
+                if (!this.currentCalculations) return;
+                
+                const { beneficio, roiMeses, ventas, operativos, capital } = this.currentCalculations;
+                const recommendationsContainer = document.getElementById('aiRecommendations');
+                
+                // Determinar viabilidad
+                let viability = 'medium';
+                let viabilityReason = '';
+                
+                if (beneficio > 0 && roiMeses <= 12) {
+                    viability = 'high';
+                    viabilityReason = 'Excelente potencial de rentabilidad y rápida recuperación de inversión';
+                } else if (beneficio > 0 && roiMeses <= 24) {
+                    viability = 'medium';
+                    viabilityReason = 'Viabilidad moderada con recuperación de inversión a mediano plazo';
+                } else {
+                    viability = 'low';
+                    viabilityReason = 'Se requiere optimización de costos o aumento de ingresos para mejorar viabilidad';
+                }
+                
+                // Actualizar badge de viabilidad
+                const viabilityBadge = document.getElementById('viabilityBadge');
+                viabilityBadge.className = `viability-badge viability-${viability}`;
+                viabilityBadge.innerHTML = `<i class="fas fa-chart-line"></i><span>Viabilidad ${viability === 'high' ? 'Alta' : viability === 'medium' ? 'Media' : 'Baja'}</span>`;
+                
+                document.getElementById('viabilityReason').textContent = viabilityReason;
+                
+                // Generar recomendaciones
+                const recommendations = [];
+                
+                if (beneficio <= 0) {
+                    recommendations.push({
+                        type: 'danger',
+                        title: 'Optimización de Costos Crítica',
+                        content: 'Tu negocio opera con pérdidas. Considera reducir gastos fijos o aumentar precios para alcanzar rentabilidad.'
+                    });
+                }
+                
+                if (roiMeses > 24) {
+                    recommendations.push({
+                        type: 'warning',
+                        title: 'Recuperación de Inversión Extendida',
+                        content: `El ROI se proyecta en ${roiMeses} meses. Explora formas de acelerar la recuperación mediante ventas adicionales o reducción de costos.`
+                    });
+                }
+                
+                if (operativos > ventas * 0.8) {
+                    recommendations.push({
+                        type: 'warning',
+                        title: 'Estructura de Costos Elevada',
+                        content: 'Los gastos operativos representan más del 80% de tus ingresos. Revisa oportunidades de optimización.'
+                    });
+                }
+                
+                if (capital < operativos * 3) {
+                    recommendations.push({
+                        type: 'warning',
+                        title: 'Capital de Trabajo Limitado',
+                        content: 'Considera aumentar tu capital inicial para cubrir al menos 3 meses de gastos operativos.'
+                    });
+                }
+                
+                if (beneficio > 0 && roiMeses <= 12) {
+                    recommendations.push({
+                        type: 'success',
+                        title: 'Potencial de Crecimiento',
+                        content: 'Excelentes proyecciones. Considera reinvertir utilidades para acelerar el crecimiento del negocio.'
+                    });
+                }
+                
+                // Mostrar recomendaciones
+                recommendationsContainer.innerHTML = '';
+                recommendations.forEach(rec => {
+                    const recElement = document.createElement('div');
+                    recElement.className = `recommendation-item ${rec.type}`;
+                    recElement.innerHTML = `
+                        <div class="recommendation-title">
+                            <i class="fas fa-${rec.type === 'success' ? 'check-circle' : rec.type === 'warning' ? 'exclamation-triangle' : 'exclamation-circle'}"></i>
+                            ${rec.title}
+                        </div>
+                        <div class="recommendation-content">${rec.content}</div>
+                    `;
+                    recommendationsContainer.appendChild(recElement);
+                });
+                
+                if (recommendations.length === 0) {
+                    recommendationsContainer.innerHTML = `
+                        <div class="recommendation-item success">
+                            <div class="recommendation-title">
+                                <i class="fas fa-check-circle"></i>
+                                Plan Financiero Sólido
+                            </div>
+                            <div class="recommendation-content">Tu plan de negocio muestra buenos fundamentos financieros. Continúa con la implementación.</div>
+                        </div>
+                    `;
+                }
+            }
+            
+            destroyCharts() {
+                Object.values(this.charts).forEach(chart => {
+                    if (chart) chart.destroy();
+                });
+                this.charts = {};
+            }
+            
+            savePlan() {
+                if (this.financialData) {
+                    // Guardar en localStorage para acceso futuro
+                    const savedPlans = JSON.parse(localStorage.getItem('finIA_saved_plans') || '[]');
+                    const planData = {
+                        id: Date.now(),
+                        timestamp: new Date().toISOString(),
+                        financialData: this.financialData,
+                        calculations: this.currentCalculations,
+                        businessType: this.financialData.businessType
+                    };
+                    savedPlans.push(planData);
+                    localStorage.setItem('finIA_saved_plans', JSON.stringify(savedPlans));
+                    
+                    alert('Plan guardado exitosamente. Podrás acceder a él en futuras visitas.');
+                }
+            }
+            
+            newAnalysis() {
+                if (confirm('¿Comenzar nuevo análisis? Los datos actuales se perderán.')) {
+                    localStorage.removeItem('businessPlanData');
+                    window.location.href = 'plan.html';
+                }
+            }
+
+            downloadPDF() {
+                // Redirigir a reporte-usuario.html con los parámetros
+                const params = new URLSearchParams();
+                
+                if (this.financialData) {
+                    Object.entries(this.financialData).forEach(([key, value]) => {
+                        params.append(key, value);
+                    });
+                }
+                
+                if (this.currentCalculations) {
+                    Object.entries(this.currentCalculations).forEach(([key, value]) => {
+                        params.append(`calc_${key}`, value);
+                    });
+                }
+                
+                // Agregar timestamp y usuario actual
+                const currentUser = finIADB.getCurrentUser();
+                params.append('timestamp', new Date().toISOString());
+                params.append('user', currentUser.name || 'Usuario');
+                
+                window.open(`reporte-usuario.html?${params.toString()}`, '_blank');
+            }
+            
+            showError(message) {
+                const container = document.querySelector('.container');
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'card';
+                errorDiv.style.background = 'linear-gradient(135deg, #ff6b6b, #ee5a52)';
+                errorDiv.style.color = 'white';
+                errorDiv.innerHTML = `
+                    <h2><i class="fas fa-exclamation-triangle"></i> Error</h2>
+                    <p>${message}</p>
+                    <div class="action-buttons">
+                        <button onclick="window.location.href='plan.html'" class="btn-primary">
+                            <i class="fas fa-arrow-left"></i> Ir al Formulario
+                        </button>
+                    </div>
+                `;
+                container.insertBefore(errorDiv, container.firstChild);
+            }
+        }
+
+        // =============================================
+        // INICIALIZACIÓN PRINCIPAL
+        // =============================================
+
+        function initializeApp() {
+            // Verificar autenticación
+            if (!finIADB.isLoggedIn()) {
+                window.location.href = 'login1.html';
+                return;
+            }
+            
+            // Actualizar actividad del usuario
+            const currentUser = finIADB.getCurrentUser();
+            if (currentUser.email) {
+                finIADB.updateUserActivity(currentUser.email);
+            }
+            
+            // Inicializar dashboard
+            new DashboardController();
+        }
+
+        // Inicializar cuando se carga la página
+        document.addEventListener('DOMContentLoaded', initializeApp);
+    </script>
+</body>
+</html>

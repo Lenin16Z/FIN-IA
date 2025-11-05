@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fin IA - Panel de Administración</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #7c3aed;
+            --accent: #06d6a0;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --sidebar-bg: #1e293b;
+            --sidebar-text: #f8fafc;
+            --header-bg: #ffffff;
+            --card-bg: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f1f5f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        /* Header */
+        header {
+            background-color: var(--header-bg);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .logo i {
+            color: var(--secondary);
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .logout-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logout-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+        
+        /* Main Container */
+        .container {
+            display: flex;
+            min-height: calc(100vh - 80px);
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: var(--sidebar-bg);
+            padding: 2rem 1rem;
+            color: var(--sidebar-text);
+        }
+        
+        .nav-item {
+            padding: 1rem 1.2rem;
+            margin-bottom: 0.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .nav-item.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+        
+        .nav-item:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+        
+        /* Content */
+        .content {
+            flex: 1;
+            padding: 2rem;
+            background: #f8fafc;
+        }
+        
+        .page-title {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .page-title i {
+            color: var(--primary);
+        }
+        
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid var(--primary);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .financial .card-icon {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+        }
+        
+        .customer .card-icon {
+            background: linear-gradient(135deg, #10b981, #047857);
+            color: white;
+        }
+        
+        .processes .card-icon {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+        }
+        
+        .learning .card-icon {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+            color: white;
+        }
+        
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .metric-target {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        
+        .progress-success {
+            background: linear-gradient(90deg, var(--success), #34d399);
+        }
+        
+        .progress-warning {
+            background: linear-gradient(90deg, var(--warning), #fbbf24);
+        }
+        
+        .progress-error {
+            background: linear-gradient(90deg, var(--error), #f87171);
+        }
+        
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .status-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        
+        .status-warning {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+        
+        .status-error {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--error);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+        
+        /* Edit Form */
+        .edit-form {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            margin-top: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .btn {
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+        }
+        
+        /* Alert */
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: none;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border-left: 4px solid var(--success);
+        }
+        
+        .alert-error {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--error);
+            border-left: 4px solid var(--error);
+        }
+        
+        /* User Management Styles */
+        .users-section {
+            display: none;
+        }
+        
+        .users-table-container {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            margin-top: 2rem;
+            overflow-x: auto;
+        }
+        
+        .users-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .users-table th, .users-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .users-table th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: var(--dark);
+            position: sticky;
+            top: 0;
+        }
+        
+        .users-table tr:hover {
+            background: #f8fafc;
+        }
+        
+        .user-type {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .user-type-admin {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+        }
+        
+        .user-type-user {
+            background: rgba(6, 214, 160, 0.1);
+            color: var(--accent);
+            border: 1px solid rgba(6, 214, 160, 0.2);
+        }
+        
+        .user-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .user-status-online {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        
+        .user-status-offline {
+            background: rgba(100, 116, 139, 0.1);
+            color: var(--gray);
+            border: 1px solid rgba(100, 116, 139, 0.2);
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+        
+        .online-dot {
+            background: var(--success);
+            box-shadow: 0 0 6px var(--success);
+        }
+        
+        .offline-dot {
+            background: var(--gray);
+        }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--gray);
+            transition: all 0.3s;
+            margin-right: 0.5rem;
+            padding: 0.5rem;
+            border-radius: 6px;
+        }
+        
+        .action-btn:hover {
+            color: var(--primary);
+            background: rgba(37, 99, 235, 0.1);
+            transform: scale(1.1);
+        }
+        
+        .search-container {
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .search-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .filter-select {
+            padding: 0.8rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: white;
+            min-width: 150px;
+        }
+        
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            border-top: 4px solid var(--primary);
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-3px);
+        }
+        
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            opacity: 0.7;
+        }
+        
+        /* Color Picker */
+        .color-picker {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+        
+        .color-option.active {
+            border-color: var(--dark);
+            transform: scale(1.1);
+        }
+        
+        /* Real-time Activity */
+        .activity-feed {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            margin-top: 2rem;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .activity-content {
+            flex: 1;
+        }
+        
+        .activity-user {
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .activity-action {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .activity-time {
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 1rem;
+            }
+            
+            .content {
+                padding: 1rem;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-container {
+                flex-direction: column;
+            }
+            
+            .search-input, .filter-select {
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">
+            <i class="fas fa-chart-line"></i>
+            <span>Fin IA - Panel Admin</span>
+        </a>
+        <div class="user-info">
+            <div class="user-avatar" id="user-avatar">A</div>
+            <span id="user-name">Administrador</span>
+            <button class="logout-btn" id="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+            </button>
+        </div>
+    </header>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="nav-item active" data-section="dashboard">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </div>
+            <div class="nav-item" data-section="users">
+                <i class="fas fa-users"></i>
+                <span>Gestión de Usuarios</span>
+            </div>
+            <div class="nav-item" data-section="activity">
+                <i class="fas fa-history"></i>
+                <span>Actividad en Tiempo Real</span>
+            </div>
+            <div class="nav-item" data-section="reports">
+                <i class="fas fa-chart-bar"></i>
+                <span>Reportes</span>
+            </div>
+            <div class="nav-item" data-section="settings">
+                <i class="fas fa-cog"></i>
+                <span>Configuración</span>
+            </div>
+        </div>
+        
+        <!-- Content -->
+        <div class="content">
+            <!-- Dashboard Section -->
+            <div id="dashboard-section">
+                <h1 class="page-title">
+                    <i class="fas fa-tachometer-alt"></i>
+                    Balanced Scorecard - Fin IA
+                </h1>
+                
+                <!-- Alert -->
+                <div class="alert alert-success" id="success-alert">
+                    <i class="fas fa-check-circle"></i> <span id="success-message">Cambios guardados exitosamente</span>
+                </div>
+                
+                <!-- Dashboard Grid -->
+                <div class="dashboard-grid">
+                    <!-- Financial Perspective -->
+                    <div class="card financial">
+                        <div class="card-header">
+                            <h3 class="card-title">Perspectiva Financiera</h3>
+                            <div class="card-icon">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                        </div>
+                        <div class="metric-value" id="financial-profitability">82%</div>
+                        <div class="metric-target">
+                            <i class="fas fa-bullseye"></i>
+                            Objetivo: <span id="financial-target">80%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill progress-success" id="financial-progress" style="width: 82%"></div>
+                        </div>
+                        <div class="status-indicator status-success" id="financial-status">
+                            <i class="fas fa-check-circle"></i> Excelente
+                        </div>
+                    </div>
+                    
+                    <!-- Customer Perspective -->
+                    <div class="card customer">
+                        <div class="card-header">
+                            <h3 class="card-title">Perspectiva del Cliente</h3>
+                            <div class="card-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                        </div>
+                        <div class="metric-value" id="customer-satisfaction">76%</div>
+                        <div class="metric-target">
+                            <i class="fas fa-bullseye"></i>
+                            Objetivo: <span id="customer-target">80%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill progress-warning" id="customer-progress" style="width: 76%"></div>
+                        </div>
+                        <div class="status-indicator status-warning" id="customer-status">
+                            <i class="fas fa-exclamation-triangle"></i> Aceptable
+                        </div>
+                    </div>
+                    
+                    <!-- Processes Perspective -->
+                    <div class="card processes">
+                        <div class="card-header">
+                            <h3 class="card-title">Procesos Internos</h3>
+                            <div class="card-icon">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                        </div>
+                        <div class="metric-value" id="processes-compliance">95%</div>
+                        <div class="metric-target">
+                            <i class="fas fa-bullseye"></i>
+                            Objetivo: <span id="processes-target">90%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill progress-success" id="processes-progress" style="width: 95%"></div>
+                        </div>
+                        <div class="status-indicator status-success" id="processes-status">
+                            <i class="fas fa-check-circle"></i> Excelente
+                        </div>
+                    </div>
+                    
+                    <!-- Learning Perspective -->
+                    <div class="card learning">
+                        <div class="card-header">
+                            <h3 class="card-title">Aprendizaje y Crecimiento</h3>
+                            <div class="card-icon">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                        </div>
+                        <div class="metric-value" id="learning-training">40%</div>
+                        <div class="metric-target">
+                            <i class="fas fa-bullseye"></i>
+                            Objetivo: <span id="learning-target">70%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill progress-error" id="learning-progress" style="width: 40%"></div>
+                        </div>
+                        <div class="status-indicator status-error" id="learning-status">
+                            <i class="fas fa-times-circle"></i> Necesita Mejora
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Edit Form -->
+                <div class="edit-form">
+                    <h2 style="margin-bottom: 1.5rem; color: var(--dark);">
+                        <i class="fas fa-edit"></i> Editar Métricas del Balanced Scorecard
+                    </h2>
+                    <form id="metrics-form">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                            <!-- Financial Metrics -->
+                            <div class="form-group">
+                                <label for="financial-profitability-input">
+                                    <i class="fas fa-chart-line"></i> Rentabilidad (%)
+                                </label>
+                                <input type="number" id="financial-profitability-input" class="form-control" min="0" max="100" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label for="financial-target-input">
+                                    <i class="fas fa-bullseye"></i> Objetivo de Rentabilidad (%)
+                                </label>
+                                <input type="number" id="financial-target-input" class="form-control" min="0" max="100" step="0.1">
+                            </div>
+                            
+                            <!-- Customer Metrics -->
+                            <div class="form-group">
+                                <label for="customer-satisfaction-input">
+                                    <i class="fas fa-smile"></i> Satisfacción del Cliente (%)
+                                </label>
+                                <input type="number" id="customer-satisfaction-input" class="form-control" min="0" max="100" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label for="customer-target-input">
+                                    <i class="fas fa-bullseye"></i> Objetivo de Satisfacción (%)
+                                </label>
+                                <input type="number" id="customer-target-input" class="form-control" min="0" max="100" step="0.1">
+                            </div>
+                            
+                            <!-- Processes Metrics -->
+                            <div class="form-group">
+                                <label for="processes-compliance-input">
+                                    <i class="fas fa-tasks"></i> Cumplimiento de Procesos (%)
+                                </label>
+                                <input type="number" id="processes-compliance-input" class="form-control" min="0" max="100" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label for="processes-target-input">
+                                    <i class="fas fa-bullseye"></i> Objetivo de Cumplimiento (%)
+                                </label>
+                                <input type="number" id="processes-target-input" class="form-control" min="0" max="100" step="0.1">
+                            </div>
+                            
+                            <!-- Learning Metrics -->
+                            <div class="form-group">
+                                <label for="learning-training-input">
+                                    <i class="fas fa-graduation-cap"></i> Capacitación Completada (%)
+                                </label>
+                                <input type="number" id="learning-training-input" class="form-control" min="0" max="100" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label for="learning-target-input">
+                                    <i class="fas fa-bullseye"></i> Objetivo de Capacitación (%)
+                                </label>
+                                <input type="number" id="learning-target-input" class="form-control" min="0" max="100" step="0.1">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="margin-top: 1.5rem;">
+                            <i class="fas fa-save"></i> Guardar Cambios
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Users Management Section -->
+            <div id="users-section" class="users-section">
+                <h1 class="page-title">
+                    <i class="fas fa-users"></i>
+                    Gestión de Usuarios
+                </h1>
+                
+                <!-- User Stats -->
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="color: var(--primary);">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-value" id="total-users">0</div>
+                        <div class="stat-label">Total Usuarios</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="color: var(--secondary);">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div class="stat-value" id="admin-users">0</div>
+                        <div class="stat-label">Administradores</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="color: var(--accent);">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="stat-value" id="regular-users">0</div>
+                        <div class="stat-label">Usuarios Regulares</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="color: var(--success);">
+                            <i class="fas fa-circle"></i>
+                        </div>
+                        <div class="stat-value" id="active-users">0</div>
+                        <div class="stat-label">Usuarios Activos</div>
+                    </div>
+                </div>
+                
+                <!-- Search and Filters -->
+                <div class="search-container">
+                    <input type="text" id="user-search" class="search-input" placeholder="🔍 Buscar por nombre o email...">
+                    <select id="user-type-filter" class="filter-select">
+                        <option value="">Todos los tipos</option>
+                        <option value="admin">Administradores</option>
+                        <option value="user">Usuarios regulares</option>
+                    </select>
+                    <select id="user-status-filter" class="filter-select">
+                        <option value="">Todos los estados</option>
+                        <option value="online">En línea</option>
+                        <option value="offline">Desconectados</option>
+                    </select>
+                </div>
+                
+                <!-- Users Table -->
+                <div class="users-table-container">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>Usuario</th>
+                                <th>Email</th>
+                                <th>Tipo</th>
+                                <th>Estado</th>
+                                <th>Última Actividad</th>
+                                <th>Fecha de Registro</th>
+                                <th>Tiempo Activo</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body">
+                            <!-- Los usuarios se cargarán aquí dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Activity Section -->
+            <div id="activity-section" class="users-section">
+                <h1 class="page-title">
+                    <i class="fas fa-history"></i>
+                    Actividad en Tiempo Real
+                </h1>
+                
+                <div class="activity-feed" id="activity-feed">
+                    <!-- La actividad se cargará aquí dinámicamente -->
+                </div>
+            </div>
+            
+            <!-- Settings Section -->
+            <div id="settings-section" class="users-section">
+                <h1 class="page-title">
+                    <i class="fas fa-cog"></i>
+                    Configuración del Sistema
+                </h1>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-palette"></i> Personalización de Colores
+                        </h3>
+                    </div>
+                    <div class="color-picker">
+                        <div class="color-option active" style="background: #2563eb;" data-theme="blue"></div>
+                        <div class="color-option" style="background: #dc2626;" data-theme="red"></div>
+                        <div class="color-option" style="background: #16a34a;" data-theme="green"></div>
+                        <div class="color-option" style="background: #9333ea;" data-theme="purple"></div>
+                        <div class="color-option" style="background: #ea580c;" data-theme="orange"></div>
+                        <div class="color-option" style="background: #0e7490;" data-theme="cyan"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =============================================
+        // SISTEMA DE COLORES PERSONALIZABLES
+        // =============================================
+        
+        const colorThemes = {
+            blue: {
+                primary: '#2563eb',
+                secondary: '#7c3aed',
+                accent: '#06d6a0'
+            },
+            red: {
+                primary: '#dc2626',
+                secondary: '#b91c1c',
+                accent: '#ef4444'
+            },
+            green: {
+                primary: '#16a34a',
+                secondary: '#15803d',
+                accent: '#22c55e'
+            },
+            purple: {
+                primary: '#9333ea',
+                secondary: '#7c3aed',
+                accent: '#a855f7'
+            },
+            orange: {
+                primary: '#ea580c',
+                secondary: '#c2410c',
+                accent: '#f97316'
+            },
+            cyan: {
+                primary: '#0e7490',
+                secondary: '#155e75',
+                accent: '#0891b2'
+            }
+        };
+
+        function applyTheme(themeName) {
+            const theme = colorThemes[themeName];
+            if (!theme) return;
+            
+            document.documentElement.style.setProperty('--primary', theme.primary);
+            document.documentElement.style.setProperty('--primary-dark', theme.secondary);
+            document.documentElement.style.setProperty('--secondary', theme.secondary);
+            document.documentElement.style.setProperty('--accent', theme.accent);
+            
+            localStorage.setItem('finIA_theme', themeName);
+        }
+
+        function setupColorPicker() {
+            const colorOptions = document.querySelectorAll('.color-option');
+            const savedTheme = localStorage.getItem('finIA_theme') || 'blue';
+            
+            applyTheme(savedTheme);
+            
+            colorOptions.forEach(option => {
+                if (option.dataset.theme === savedTheme) {
+                    option.classList.add('active');
+                }
+                
+                option.addEventListener('click', function() {
+                    colorOptions.forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                    applyTheme(this.dataset.theme);
+                });
+            });
+        }
+
+        // =============================================
+        // SISTEMA DE ACTIVIDAD EN TIEMPO REAL
+        // =============================================
+        
+        class ActivityTracker {
+            constructor() {
+                this.activities = JSON.parse(localStorage.getItem('finIA_activities') || '[]');
+            }
+
+            logActivity(userEmail, action, details = '') {
+                const activity = {
+                    id: Date.now(),
+                    userEmail,
+                    action,
+                    details,
+                    timestamp: new Date().toISOString(),
+                    read: false
+                };
+                
+                this.activities.unshift(activity);
+                
+                // Mantener solo las últimas 50 actividades
+                if (this.activities.length > 50) {
+                    this.activities = this.activities.slice(0, 50);
+                }
+                
+                localStorage.setItem('finIA_activities', JSON.stringify(this.activities));
+                
+                // Actualizar la vista si está en la sección de actividad
+                if (document.getElementById('activity-section').style.display !== 'none') {
+                    this.displayActivities();
+                }
+            }
+
+            displayActivities() {
+                const feed = document.getElementById('activity-feed');
+                if (!feed) return;
+
+                feed.innerHTML = '';
+
+                this.activities.forEach(activity => {
+                    const user = finIADB.getUserByEmail(activity.userEmail);
+                    if (!user) return;
+
+                    const timeAgo = this.getTimeAgo(activity.timestamp);
+                    
+                    const activityItem = document.createElement('div');
+                    activityItem.className = 'activity-item';
+                    
+                    activityItem.innerHTML = `
+                        <div class="activity-avatar">${user.name.charAt(0).toUpperCase()}</div>
+                        <div class="activity-content">
+                            <div class="activity-user">${user.name}</div>
+                            <div class="activity-action">${activity.action}</div>
+                            ${activity.details ? `<div class="activity-details" style="color: var(--gray); font-size: 0.8rem; margin-top: 0.2rem;">${activity.details}</div>` : ''}
+                        </div>
+                        <div class="activity-time">${timeAgo}</div>
+                    `;
+                    
+                    feed.appendChild(activityItem);
+                });
+            }
+
+            getTimeAgo(timestamp) {
+                const now = new Date();
+                const activityTime = new Date(timestamp);
+                const diffInSeconds = Math.floor((now - activityTime) / 1000);
+                
+                if (diffInSeconds < 60) return 'Hace un momento';
+                if (diffInSeconds < 3600) return `Hace ${Math.floor(diffInSeconds / 60)} minutos`;
+                if (diffInSeconds < 86400) return `Hace ${Math.floor(diffInSeconds / 3600)} horas`;
+                return `Hace ${Math.floor(diffInSeconds / 86400)} días`;
+            }
+        }
+
+        // =============================================
+        // SISTEMA DE TIEMPO DE ACTIVIDAD DE USUARIOS
+        // =============================================
+        
+        class UserActivityTracker {
+            constructor() {
+                this.userSessions = JSON.parse(localStorage.getItem('finIA_user_sessions') || '{}');
+            }
+
+            startSession(userEmail) {
+                const sessionId = `session_${Date.now()}`;
+                this.userSessions[userEmail] = this.userSessions[userEmail] || [];
+                
+                this.userSessions[userEmail].push({
+                    sessionId,
+                    startTime: new Date().toISOString(),
+                    endTime: null,
+                    duration: null
+                });
+                
+                localStorage.setItem('finIA_user_sessions', JSON.stringify(this.userSessions));
+                return sessionId;
+            }
+
+            endSession(userEmail, sessionId) {
+                if (this.userSessions[userEmail]) {
+                    const session = this.userSessions[userEmail].find(s => s.sessionId === sessionId);
+                    if (session && !session.endTime) {
+                        session.endTime = new Date().toISOString();
+                        const start = new Date(session.startTime);
+                        const end = new Date(session.endTime);
+                        session.duration = Math.floor((end - start) / 1000); // Duración en segundos
+                        
+                        localStorage.setItem('finIA_user_sessions', JSON.stringify(this.userSessions));
+                    }
+                }
+            }
+
+            getTotalActiveTime(userEmail) {
+                if (!this.userSessions[userEmail]) return 0;
+                
+                return this.userSessions[userEmail].reduce((total, session) => {
+                    return total + (session.duration || 0);
+                }, 0);
+            }
+
+            formatDuration(seconds) {
+                if (seconds < 60) return `${seconds} segundos`;
+                if (seconds < 3600) return `${Math.floor(seconds / 60)} minutos`;
+                if (seconds < 86400) return `${Math.floor(seconds / 3600)} horas`;
+                return `${Math.floor(seconds / 86400)} días`;
+            }
+
+            getCurrentSession(userEmail) {
+                if (!this.userSessions[userEmail]) return null;
+                return this.userSessions[userEmail].find(session => !session.endTime);
+            }
+        }
+
+        // =============================================
+        // INICIALIZACIÓN DEL SISTEMA
+        // =============================================
+        
+        const activityTracker = new ActivityTracker();
+        const userActivityTracker = new UserActivityTracker();
+
+        // Función mejorada para cargar usuarios con tiempo activo
+        function loadUsers() {
+            const users = finIADB.getUsers();
+            const tableBody = document.getElementById('users-table-body');
+            
+            // Actualizar estadísticas
+            const stats = finIADB.getUserStats();
+            document.getElementById('total-users').textContent = stats.total;
+            document.getElementById('admin-users').textContent = stats.admins;
+            document.getElementById('regular-users').textContent = stats.regular;
+            document.getElementById('active-users').textContent = stats.active;
+            
+            // Limpiar tabla
+            tableBody.innerHTML = '';
+            
+            // Aplicar filtros
+            const searchTerm = document.getElementById('user-search').value.toLowerCase();
+            const typeFilter = document.getElementById('user-type-filter').value;
+            const statusFilter = document.getElementById('user-status-filter').value;
+            
+            // Filtrar usuarios
+            const filteredUsers = users.filter(user => {
+                const matchesSearch = user.name.toLowerCase().includes(searchTerm) || 
+                                     user.email.toLowerCase().includes(searchTerm);
+                const matchesType = !typeFilter || user.type === typeFilter;
+                const matchesStatus = !statusFilter || user.status === statusFilter;
+                
+                return matchesSearch && matchesType && matchesStatus;
+            });
+            
+            // Mostrar usuarios en la tabla
+            filteredUsers.forEach(user => {
+                const totalActiveTime = userActivityTracker.getTotalActiveTime(user.email);
+                const formattedActiveTime = userActivityTracker.formatDuration(totalActiveTime);
+                
+                // Formatear fecha de última actividad
+                const lastActivityDate = user.lastLogin ? new Date(user.lastLogin) : null;
+                const formattedLastActivity = lastActivityDate ? lastActivityDate.toLocaleString('es-ES') : 'Nunca';
+                
+                // Formatear fecha de registro
+                const registrationDate = new Date(user.registrationDate);
+                const formattedRegistration = registrationDate.toLocaleDateString('es-ES');
+                
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <div class="user-avatar" style="width: 35px; height: 35px; font-size: 0.9rem;">${user.name.charAt(0).toUpperCase()}</div>
+                            <div>
+                                <div style="font-weight: 600;">${user.name}</div>
+                                <div style="font-size: 0.8rem; color: var(--gray);">ID: ${user.id}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${user.email}</td>
+                    <td>
+                        <span class="user-type ${user.type === 'admin' ? 'user-type-admin' : 'user-type-user'}">
+                            <i class="fas ${user.type === 'admin' ? 'fa-user-shield' : 'fa-user'}"></i>
+                            ${user.type === 'admin' ? 'Administrador' : 'Usuario'}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="user-status ${user.status === 'online' ? 'user-status-online' : 'user-status-offline'}">
+                            <span class="status-dot ${user.status === 'online' ? 'online-dot' : 'offline-dot'}"></span>
+                            ${user.status === 'online' ? 'En línea' : 'Desconectado'}
+                        </span>
+                    </td>
+                    <td>${formattedLastActivity}</td>
+                    <td>${formattedRegistration}</td>
+                    <td>${formattedActiveTime}</td>
+                    <td>
+                        <button class="action-btn view-user" data-id="${user.id}" title="Ver detalles">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="action-btn edit-user" data-id="${user.id}" title="Editar usuario">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn delete-user" data-id="${user.id}" title="Eliminar usuario">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+            
+            // Añadir event listeners a los botones de acción
+            document.querySelectorAll('.view-user').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    viewUserDetails(id);
+                });
+            });
+            
+            document.querySelectorAll('.edit-user').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    editUser(id);
+                });
+            });
+            
+            document.querySelectorAll('.delete-user').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    deleteUser(id);
+                });
+            });
+        }
+
+        // Función mejorada para simular actividad en tiempo real
+        function simulateUserActivity() {
+            // Actualizar la vista cada 5 segundos
+            setInterval(() => {
+                const users = finIADB.getUsers();
+                
+                // Simular que algunos usuarios se conectan/desconectan aleatoriamente
+                users.forEach(user => {
+                    if (Math.random() < 0.1) { // 10% de probabilidad de cambio
+                        const newStatus = user.status === 'online' ? 'offline' : 'online';
+                        finIADB.updateUser(user.id, { status: newStatus });
+                        
+                        if (newStatus === 'online') {
+                            userActivityTracker.startSession(user.email);
+                            activityTracker.logActivity(user.email, 'Se conectó al sistema');
+                        } else {
+                            const currentSession = userActivityTracker.getCurrentSession(user.email);
+                            if (currentSession) {
+                                userActivityTracker.endSession(user.email, currentSession.sessionId);
+                            }
+                            activityTracker.logActivity(user.email, 'Se desconectó del sistema');
+                        }
+                    }
+                });
+                
+                // Si estamos en la sección de usuarios, actualizar la tabla
+                if (document.getElementById('users-section').style.display !== 'none') {
+                    loadUsers();
+                }
+                
+                // Si estamos en la sección de actividad, actualizar el feed
+                if (document.getElementById('activity-section').style.display !== 'none') {
+                    activityTracker.displayActivities();
+                }
+            }, 5000);
+        }
+
+        // Inicialización mejorada
+        function initializeApp() {
+            // Verificar si es administrador
+            const currentUser = JSON.parse(localStorage.getItem('finIA_current_user') || '{}');
+            
+            if (currentUser.type !== 'admin') {
+                window.location.href = 'plan.html';
+                return;
+            }
+            
+            // Mostrar información del usuario
+            document.getElementById('user-name').textContent = currentUser.name;
+            document.getElementById('user-avatar').textContent = currentUser.name.charAt(0).toUpperCase();
+            
+            // Configurar navegación
+            setupNavigation();
+            
+            // Configurar selector de colores
+            setupColorPicker();
+            
+            // Cargar métricas
+            loadMetrics();
+            
+            // Cargar usuarios iniciales
+            loadUsers();
+            
+            // Cargar actividades
+            activityTracker.displayActivities();
+            
+            // Simular actividad en tiempo real
+            simulateUserActivity();
+            
+            // Configurar filtros de búsqueda
+            document.getElementById('user-search').addEventListener('input', loadUsers);
+            document.getElementById('user-type-filter').addEventListener('change', loadUsers);
+            document.getElementById('user-status-filter').addEventListener('change', loadUsers);
+            
+            // Registrar la sesión del administrador actual
+            userActivityTracker.startSession(currentUser.email);
+            activityTracker.logActivity(currentUser.email, 'Inició sesión en el panel de administración');
+        }
+
+        // Inicializar la aplicación cuando se carga la página
+        window.addEventListener('DOMContentLoaded', initializeApp);
+
+        // Registrar actividad cuando se cierra la página
+        window.addEventListener('beforeunload', function() {
+            const currentUser = JSON.parse(localStorage.getItem('finIA_current_user') || '{}');
+            if (currentUser.email) {
+                const currentSession = userActivityTracker.getCurrentSession(currentUser.email);
+                if (currentSession) {
+                    userActivityTracker.endSession(currentUser.email, currentSession.sessionId);
+                }
+                activityTracker.logActivity(currentUser.email, 'Cerro sesión del panel de administración');
+            }
+        });
+    </script>
+</body>
+</html>

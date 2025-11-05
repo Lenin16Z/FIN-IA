@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIN IA - Crear Plan de Negocio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a0ca3;
+            --secondary: #7209b7;
+            --accent: #4cc9f0;
+            --success: #06d6a0;
+            --warning: #ffd166;
+            --error: #ef476f;
+            --dark: #2d3748;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --hover-shadow: 0 15px 40px rgba(67, 97, 238, 0.15);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: white;
+            position: relative;
+        }
+        
+        .logo {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            background: white;
+            color: var(--primary);
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            padding: 2.5rem;
+            margin: 2rem 0;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        h1 {
+            font-family: 'Quicksand', sans-serif;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 2rem;
+        }
+        
+        .subtitle {
+            color: var(--gray);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .form-section {
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        h2 {
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Quicksand', sans-serif;
+        }
+        
+        /* Estilos para los botones de negocio */
+        .business-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.2rem;
+            margin: 1.5rem 0;
+        }
+        
+        .business-type-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 1.8rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .business-type-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(67, 97, 238, 0.15);
+        }
+        
+        .business-type-card.selected {
+            border-color: var(--primary);
+            background: var(--gradient);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.25);
+        }
+        
+        .business-type-card i {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .business-type-card span {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .business-type-card .description {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin-top: 0.5rem;
+        }
+        
+        /* Estilos para formularios */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+            z-index: 2;
+        }
+        
+        .input-with-icon input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Nunito', sans-serif;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .input-with-icon input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+        
+        .input-with-icon input::placeholder {
+            color: #a0aec0;
+        }
+        
+        .financial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        /* Botón de envío */
+        button[type="submit"] {
+            width: 100%;
+            padding: 18px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        button[type="submit"]:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(67, 97, 238, 0.3);
+        }
+        
+        button[type="submit"]:active {
+            transform: translateY(-1px);
+        }
+        
+        /* Progress bar */
+        .progress-container {
+            margin-bottom: 2rem;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 4px;
+            width: 50%;
+            transition: width 0.5s ease;
+        }
+        
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        /* Tooltips */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            margin-left: 5px;
+            color: var(--primary);
+            cursor: help;
+        }
+        
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 200px;
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            border-radius: 6px;
+            padding: 10px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -100px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.85rem;
+            font-weight: normal;
+        }
+        
+        .tooltip .tooltiptext::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: var(--dark) transparent transparent transparent;
+        }
+        
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Alert Styles */
+        .alert {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: slideIn 0.3s ease;
+            max-width: 300px;
+        }
+
+        .alert-success {
+            background: var(--success);
+        }
+
+        .alert-error {
+            background: var(--error);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        /* Botón Página Principal */
+        .home-button {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Quicksand', sans-serif;
+            backdrop-filter: blur(5px);
+        }
+        
+        .home-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .card {
+                padding: 1.5rem;
+            }
+            
+            .business-types {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .financial-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 1.7rem;
+            }
+            
+            .home-button {
+                position: relative;
+                margin: 0 auto 1rem;
+                display: inline-flex;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .business-types {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo {
+                font-size: 2rem;
+            }
+            
+            .tagline {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <button class="home-button" onclick="window.location.href='index.html'">
+                <i class="fas fa-home"></i> Página Principal
+            </button>
+            
+            <div class="logo">
+                <span class="logo-icon"><i class="fas fa-chart-line"></i></span> Fin IA
+            </div>
+            <p class="tagline">Crea tu plan de negocio con Inteligencia Artificial</p>
+        </header>
+
+        <div class="card">
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text">
+                    <span>Progreso</span>
+                    <span id="progressText">0%</span>
+                </div>
+            </div>
+            
+            <h1><i class="fas fa-rocket"></i> Crear Plan de Negocio</h1>
+            <p class="subtitle">Completa los siguientes pasos para obtener un plan de negocio personalizado con análisis de IA</p>
+            
+            <form id="businessForm">
+                <div class="form-section">
+                    <h2><i class="fas fa-store"></i> Paso 1: Tipo de Negocio</h2>
+                    <p style="color: var(--gray); margin-bottom: 1rem;">Selecciona el tipo de negocio que mejor se adapte a tu emprendimiento</p>
+                    
+                    <div class="business-types">
+                        <div class="business-type-card" data-type="cafeteria">
+                            <i class="fas fa-coffee"></i>
+                            <span>Cafetería</span>
+                            <div class="description">Servicio de alimentos y bebidas</div>
+                        </div>
+                        <div class="business-type-card" data-type="tienda_online">
+                            <i class="fas fa-laptop"></i>
+                            <span>Tienda Online</span>
+                            <div class="description">Comercio electrónico</div>
+                        </div>
+                        <div class="business-type-card" data-type="minimarket">
+                            <i class="fas fa-shopping-basket"></i>
+                            <span>Minimarket</span>
+                            <div class="description">Venta de productos diversos</div>
+                        </div>
+                        <div class="business-type-card" data-type="consultoria">
+                            <i class="fas fa-briefcase"></i>
+                            <span>Consultoría</span>
+                            <div class="description">Servicios profesionales</div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="businessType" name="businessType" required>
+                </div>
+                
+                <div class="form-section">
+                    <h2><i class="fas fa-money-bill-wave"></i> Paso 2: Datos Financieros</h2>
+                    <p style="color: var(--gray); margin-bottom: 1.5rem;">Ingresa la información financiera de tu negocio</p>
+                    
+                    <div class="financial-grid">
+                        <div class="form-group">
+                            <label for="initialCapital">
+                                Capital Inicial (S/) 
+                                <span class="tooltip">
+                                    <i class="fas fa-info-circle"></i>
+                                    <span class="tooltiptext">Inversión inicial para comenzar tu negocio</span>
+                                </span>
+                            </label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-dollar-sign"></i>
+                                <input type="number" id="initialCapital" name="initialCapital" required placeholder="Ej: 10000" min="0" step="any">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="fixedExpenses">
+                                Gastos Fijos Mensuales (S/)
+                                <span class="tooltip">
+                                    <i class="fas fa-info-circle"></i>
+                                    <span class="tooltiptext">Costos que no varían mensualmente (alquiler, servicios, etc.)</span>
+                                </span>
+                            </label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-money-bill"></i>
+                                <input type="number" id="fixedExpenses" name="fixedExpenses" required placeholder="Ej: 5500" min="0" step="any">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="expectedSales">
+                                Ventas Esperadas Mensuales (S/)
+                                <span class="tooltip">
+                                    <i class="fas fa-info-circle"></i>
+                                    <span class="tooltiptext">Ingresos estimados por ventas cada mes</span>
+                                </span>
+                            </label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-cash-register"></i>
+                                <input type="number" id="expectedSales" name="expectedSales" required placeholder="Ej: 12000" min="0" step="any">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="variableCosts">
+                                Costo Variable por Venta (S/)
+                                <span class="tooltip">
+                                    <i class="fas fa-info-circle"></i>
+                                    <span class="tooltiptext">Costo directo de producir o adquirir cada producto vendido</span>
+                                </span>
+                            </label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-chart-pie"></i>
+                                <input type="number" id="variableCosts" name="variableCosts" step="any" required placeholder="Ej: 3.50" min="0">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit">
+                    <i class="fas fa-calculator"></i> Generar Plan de Negocio
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // =============================================
+        // BASE DE DATOS CORREGIDA
+        // =============================================
+
+        class SimpleFinIADB {
+            constructor() {
+                this.initializeDatabase();
+            }
+
+            initializeDatabase() {
+                if (!localStorage.getItem('finIA_users')) {
+                    const defaultUsers = [
+                        { 
+                            id: 1, 
+                            email: "isabel@finia.com", 
+                            password: "Isabel2025!", 
+                            name: "Isabel", 
+                            type: "admin",
+                            registrationDate: new Date().toISOString(),
+                            lastLogin: null,
+                            status: "offline"
+                        },
+                        { 
+                            id: 2,
+                            email: "ayme@finia.com", 
+                            password: "Ayme2025!", 
+                            name: "Ayme", 
+                            type: "admin",
+                            registrationDate: new Date().toISOString(),
+                            lastLogin: null,
+                            status: "offline"
+                        },
+                        { 
+                            id: 3,
+                            email: "carlos@finia.com", 
+                            password: "Carlos2025", 
+                            name: "Carlos", 
+                            type: "user",
+                            registrationDate: new Date().toISOString(),
+                            lastLogin: null,
+                            status: "offline"
+                        },
+                        { 
+                            id: 4,
+                            email: "astrid@finia.com", 
+                            password: "Astrid2025", 
+                            name: "Astrid", 
+                            type: "user",
+                            registrationDate: new Date().toISOString(),
+                            lastLogin: null,
+                            status: "offline"
+                        },
+                        { 
+                            id: 5,
+                            email: "ayelen@finia.com", 
+                            password: "Ayelen2025", 
+                            name: "Ayelen", 
+                            type: "user",
+                            registrationDate: new Date().toISOString(),
+                            lastLogin: null,
+                            status: "offline"
+                        },
+                        { 
+                            id: 6,
+                            email: "jorge@finia.com", 
+                            password: "Jorge2025", 
+                            name: "Jorge", 
+                            type: "user",
+                            registrationDate: new Date().toISOString(),
+                            lastLogin: null,
+                            status: "offline"
+                        }
+                    ];
+                    localStorage.setItem('finIA_users', JSON.stringify(defaultUsers));
+                }
+            }
+
+            updateUserActivity(email) {
+                const users = JSON.parse(localStorage.getItem('finIA_users') || '[]');
+                const userIndex = users.findIndex(user => user.email === email);
+                
+                if (userIndex !== -1) {
+                    users[userIndex].lastLogin = new Date().toISOString();
+                    users[userIndex].status = 'online';
+                    localStorage.setItem('finIA_users', JSON.stringify(users));
+                }
+            }
+
+            setUserOffline(email) {
+                const users = JSON.parse(localStorage.getItem('finIA_users') || '[]');
+                const userIndex = users.findIndex(user => user.email === email);
+                
+                if (userIndex !== -1) {
+                    users[userIndex].status = 'offline';
+                    localStorage.setItem('finIA_users', JSON.stringify(users));
+                }
+            }
+
+            getCurrentUser() {
+                return JSON.parse(localStorage.getItem('finIA_current_user') || '{}');
+            }
+
+            isLoggedIn() {
+                return localStorage.getItem('finIA_logged_in') === 'true';
+            }
+        }
+
+        // Crear instancia global
+        const finIADB = new SimpleFinIADB();
+
+        // =============================================
+        // FUNCIONALIDAD DEL FORMULARIO
+        // =============================================
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Verificar autenticación
+            if (!finIADB.isLoggedIn()) {
+                window.location.href = 'login1.html';
+                return;
+            }
+
+            // Actualizar actividad del usuario
+            const currentUser = finIADB.getCurrentUser();
+            if (currentUser.email) {
+                finIADB.updateUserActivity(currentUser.email);
+            }
+
+            const businessCards = document.querySelectorAll('.business-type-card');
+            const businessTypeInput = document.getElementById('businessType');
+            const form = document.getElementById('businessForm');
+            const progressFill = document.getElementById('progressFill');
+            const progressText = document.getElementById('progressText');
+            
+            // Manejar selección de tipo de negocio
+            businessCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // Remover clase selected de todas las tarjetas
+                    businessCards.forEach(c => c.classList.remove('selected'));
+                    
+                    // Agregar clase selected a la tarjeta clickeada
+                    this.classList.add('selected');
+                    
+                    // Actualizar el valor del input hidden
+                    businessTypeInput.value = this.getAttribute('data-type');
+                    
+                    // Actualizar progreso
+                    updateProgress();
+                });
+            });
+            
+            // Actualizar progreso cuando se llenan campos
+            const inputs = document.querySelectorAll('input[type="number"]');
+            inputs.forEach(input => {
+                input.addEventListener('input', updateProgress);
+            });
+            
+            // Función para actualizar la barra de progreso
+            function updateProgress() {
+                let completed = 0;
+                const totalFields = 5; // 1 tipo de negocio + 4 campos numéricos
+                
+                // Verificar tipo de negocio seleccionado
+                if (businessTypeInput.value) completed++;
+                
+                // Verificar campos numéricos
+                inputs.forEach(input => {
+                    if (input.value && !isNaN(parseFloat(input.value))) {
+                        completed++;
+                    }
+                });
+                
+                const progress = (completed / totalFields) * 100;
+                progressFill.style.width = `${progress}%`;
+                progressText.textContent = `${Math.round(progress)}%`;
+            }
+            
+            // Manejar envío del formulario
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validar que se haya seleccionado un tipo de negocio
+                if (!businessTypeInput.value) {
+                    showAlert('Por favor, selecciona un tipo de negocio', 'error');
+                    return;
+                }
+                
+                // Validar que todos los campos numéricos tengan valores válidos
+                const initialCapital = parseFloat(document.getElementById('initialCapital').value);
+                const fixedExpenses = parseFloat(document.getElementById('fixedExpenses').value);
+                const expectedSales = parseFloat(document.getElementById('expectedSales').value);
+                const variableCosts = parseFloat(document.getElementById('variableCosts').value);
+                
+                if (isNaN(initialCapital) || isNaN(fixedExpenses) || isNaN(expectedSales) || isNaN(variableCosts)) {
+                    showAlert('Por favor, ingresa valores numéricos válidos en todos los campos', 'error');
+                    return;
+                }
+                
+                // Validaciones adicionales
+                if (initialCapital <= 0) {
+                    showAlert('El capital inicial debe ser mayor a cero', 'error');
+                    return;
+                }
+                
+                if (fixedExpenses < 0) {
+                    showAlert('Los gastos fijos no pueden ser negativos', 'error');
+                    return;
+                }
+                
+                if (expectedSales < 0) {
+                    showAlert('Las ventas esperadas no pueden ser negativas', 'error');
+                    return;
+                }
+                
+                if (variableCosts < 0) {
+                    showAlert('Los costos variables no pueden ser negativos', 'error');
+                    return;
+                }
+                
+                // Mostrar mensaje de carga
+                showAlert('Generando tu plan de negocio...', 'success');
+                
+                // Recolectar todos los datos del formulario
+                const formData = {
+                    businessType: businessTypeInput.value,
+                    initialCapital: initialCapital,
+                    fixedExpenses: fixedExpenses,
+                    expectedSales: expectedSales,
+                    variableCosts: variableCosts,
+                    timestamp: new Date().toISOString()
+                };
+                
+                console.log('Datos del formulario:', formData);
+                
+                // Guardar datos en localStorage
+                localStorage.setItem('businessPlanData', JSON.stringify(formData));
+                
+                // Redirigir al dashboard después de un breve delay
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 1500);
+            });
+            
+            // Función para mostrar alertas
+            function showAlert(message, type) {
+                // Remover alertas existentes
+                const existingAlert = document.querySelector('.alert');
+                if (existingAlert) {
+                    existingAlert.remove();
+                }
+                
+                // Crear nueva alerta
+                const alert = document.createElement('div');
+                alert.className = `alert alert-${type}`;
+                alert.innerHTML = `
+                    <i class="fas ${type === 'error' ? 'fa-exclamation-triangle' : 'fa-check-circle'}"></i>
+                    ${message}
+                `;
+                
+                document.body.appendChild(alert);
+                
+                // Auto-remover después de 3 segundos
+                setTimeout(() => {
+                    if (alert.parentNode) {
+                        alert.remove();
+                    }
+                }, 3000);
+            }
+            
+            // Cargar datos guardados si existen
+            const savedData = localStorage.getItem('businessPlanData');
+            if (savedData) {
+                try {
+                    const data = JSON.parse(savedData);
+                    
+                    // Pre-seleccionar el tipo de negocio
+                    if (data.businessType) {
+                        const cardToSelect = document.querySelector(`[data-type="${data.businessType}"]`);
+                        if (cardToSelect) {
+                            cardToSelect.classList.add('selected');
+                            businessTypeInput.value = data.businessType;
+                        }
+                    }
+                    
+                    // Prellenar los campos numéricos
+                    if (data.initialCapital) document.getElementById('initialCapital').value = data.initialCapital;
+                    if (data.fixedExpenses) document.getElementById('fixedExpenses').value = data.fixedExpenses;
+                    if (data.expectedSales) document.getElementById('expectedSales').value = data.expectedSales;
+                    if (data.variableCosts) document.getElementById('variableCosts').value = data.variableCosts;
+                    
+                    // Actualizar progreso
+                    updateProgress();
+                    
+                } catch (e) {
+                    console.error('Error al cargar datos guardados:', e);
+                }
+            }
+            
+            // Inicializar progreso
+            updateProgress();
+        });
+    </script>
+</body>
+</html>
